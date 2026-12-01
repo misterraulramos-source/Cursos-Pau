@@ -1,0 +1,2116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Misión Mitos Griegos - 18 Capítulos (180 preguntas)</title>
+  <style>
+    :root {
+      --bg-app: #FDF8F0;
+      --bg-card: #FFFFFF;
+      --bg-soft: #F4ECE1;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+
+      --gold: #F59E0B;
+      --gold-light: #FEF3C7;
+      --gold-dark: #B45309;
+
+      --crimson: #E11D48;
+      --crimson-light: #FFE4E6;
+      --crimson-dark: #9F1239;
+
+      --sea: #0284C7;
+      --sea-light: #E0F2FE;
+      --sea-dark: #0369A1;
+
+      --indigo: #4F46E5;
+      --indigo-light: #EEF2FF;
+      --indigo-dark: #3730A3;
+
+      --emerald: #059669;
+      --emerald-light: #D1FAE5;
+
+      --purple: #7E22CE;
+      --purple-light: #F3E8FF;
+
+      --success: #10B981;
+      --success-light: #D1FAE5;
+      --success-dark: #047857;
+
+      --danger: #EF4444;
+      --danger-light: #FEE2E2;
+
+      --border-radius: 20px;
+      --shadow-sm: 0 2px 8px rgba(30, 41, 59, 0.06);
+      --shadow-md: 0 8px 20px rgba(30, 41, 59, 0.08);
+      --shadow-lg: 0 12px 28px rgba(30, 41, 59, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-app);
+      color: var(--text-main);
+      line-height: 1.45;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    header {
+      background: var(--bg-card);
+      padding: 14px 18px;
+      box-shadow: var(--shadow-sm);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .btn-back {
+      background: var(--bg-soft);
+      border: none;
+      border-radius: 14px;
+      width: 42px;
+      height: 42px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      flex-shrink: 0;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-back:active {
+      transform: scale(0.92);
+    }
+
+    .app-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .app-subtitle {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .stats-pill {
+      background: var(--gold-light);
+      color: var(--gold-dark);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border: 2px solid #FDE68A;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 18px 16px 40px;
+    }
+
+    .progress-hero {
+      background: linear-gradient(135deg, #E0F2FE 0%, #BAE6FD 100%);
+      border: 2px solid #7DD3FC;
+      border-radius: var(--border-radius);
+      padding: 18px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 10px;
+    }
+
+    .progress-title {
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--sea-dark);
+    }
+
+    .progress-count {
+      font-weight: 900;
+      font-size: 1.25rem;
+      color: var(--sea);
+    }
+
+    .progress-bar-bg {
+      background: rgba(255, 255, 255, 0.85);
+      height: 16px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #BAE6FD;
+    }
+
+    .progress-bar-fill {
+      background: linear-gradient(90deg, var(--sea) 0%, var(--indigo) 100%);
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .medals-grid {
+      display: grid;
+      grid-template-columns: repeat(9, 1fr);
+      margin-top: 14px;
+      gap: 6px;
+    }
+
+    @media (max-width: 520px) {
+      .medals-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .medal-badge {
+      background: rgba(255, 255, 255, 0.72);
+      border-radius: 10px;
+      padding: 6px 2px;
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: all 0.25s ease;
+    }
+
+    .medal-badge.earned {
+      background: #FFFFFF;
+      color: var(--text-main);
+      border-color: var(--gold);
+      box-shadow: 0 2px 6px rgba(245, 158, 11, 0.2);
+      transform: translateY(-1px);
+    }
+
+    .medal-icon {
+      font-size: 1.05rem;
+      display: block;
+      margin-bottom: 1px;
+      filter: grayscale(100%) opacity(0.35);
+    }
+
+    .medal-badge.earned .medal-icon {
+      filter: none;
+    }
+
+    .final-exam-card {
+      background: linear-gradient(135deg, #0284C7 0%, #1E3A8A 100%);
+      color: white;
+      border-radius: var(--border-radius);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 22px;
+      transition: transform 0.15s ease;
+    }
+
+    .final-exam-card:active {
+      transform: scale(0.98);
+    }
+
+    .final-exam-title {
+      font-size: 1.16rem;
+      font-weight: 900;
+      margin-bottom: 4px;
+    }
+
+    .final-exam-desc {
+      font-size: 0.87rem;
+      opacity: 0.92;
+    }
+
+    .final-exam-btn {
+      background: var(--gold);
+      color: #1E293B;
+      font-weight: 900;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .filter-pill {
+      border: 2px solid #E2E8F0;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .filter-pill.active {
+      border-color: var(--sea);
+      background: var(--sea-light);
+      color: var(--sea-dark);
+    }
+
+    .section-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      padding-left: 4px;
+    }
+
+    .blocs-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .bloc-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid transparent;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.2s ease;
+    }
+
+    .bloc-card:active {
+      transform: scale(0.98);
+    }
+
+    .bloc-card.completed {
+      border-color: var(--success);
+      background: linear-gradient(to right, #FFFFFF, #F0FDF4);
+    }
+
+    .bloc-icon-box {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      flex-shrink: 0;
+    }
+
+    .bloc-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .bloc-day {
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 2px;
+    }
+
+    .bloc-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 3px;
+    }
+
+    .bloc-meta {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .bloc-status-pill {
+      padding: 6px 11px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .tabs-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-soft);
+      padding: 5px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+      gap: 5px;
+    }
+
+    .tab-btn {
+      border: none;
+      background: transparent;
+      padding: 12px 8px;
+      border-radius: 12px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .tab-btn.active {
+      background: var(--bg-card);
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .concept-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      border: 2px solid #E2E8F0;
+      transition: all 0.25s ease;
+    }
+
+    .concept-card.mastered {
+      border-color: var(--success);
+      background: #F8FAFC;
+    }
+
+    .concept-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .concept-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+    }
+
+    .concept-title {
+      font-size: 1.24rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .formula-box {
+      background: var(--gold-light);
+      border: 2px solid #FDE68A;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .formula-box strong {
+      color: var(--crimson-dark);
+    }
+
+    .trick-box {
+      background: var(--bg-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.93rem;
+      color: var(--text-main);
+      margin-bottom: 14px;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .trick-icon {
+      font-size: 1.25rem;
+      line-height: 1.2;
+    }
+
+    .btn-master {
+      width: 100%;
+      padding: 12px;
+      border-radius: 14px;
+      border: 2px solid #CBD5E1;
+      background: white;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-master.active {
+      background: var(--success);
+      border-color: var(--success);
+      color: white;
+    }
+
+    .study-footer-cta {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-container {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 20px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .quiz-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .streak-badge {
+      background: var(--crimson-light);
+      color: var(--crimson);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .quiz-progress-track {
+      height: 8px;
+      background: var(--bg-soft);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .quiz-progress-fill {
+      height: 100%;
+      background: var(--sea);
+      transition: width 0.3s ease;
+    }
+
+    .question-type-tag {
+      display: inline-block;
+      background: var(--sea-light);
+      color: var(--sea-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 18px;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--bg-app);
+      border: 2px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 15px 16px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--sea);
+      background: var(--sea-light);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .option-btn.correct {
+      background: var(--success-light);
+      border-color: var(--success);
+      color: var(--success-dark);
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-light);
+      border-color: var(--danger);
+      color: #991B1B;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .feedback-panel {
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 14px;
+      margin-bottom: 14px;
+      animation: popIn 0.25s ease;
+    }
+
+    .feedback-panel.is-correct {
+      background: var(--success-light);
+      border: 2px solid var(--success);
+      color: var(--success-dark);
+    }
+
+    .feedback-panel.is-wrong {
+      background: var(--danger-light);
+      border: 2px solid var(--danger);
+      color: #991B1B;
+    }
+
+    .feedback-title {
+      font-weight: 900;
+      font-size: 1.04rem;
+    }
+
+    .feedback-trick {
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--crimson);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 1.06rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.28);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .btn-indigo {
+      width: 100%;
+      background: var(--sea);
+      color: white;
+      border: none;
+      border-radius: 16px;
+      padding: 16px;
+      font-size: 1.06rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.28);
+    }
+
+    .btn-amber {
+      width: 100%;
+      background: var(--gold);
+      color: #1E293B;
+      border: none;
+      border-radius: 16px;
+      padding: 15px;
+      font-size: 1.02rem;
+      font-weight: 900;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+      margin-top: 10px;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      background: var(--bg-soft);
+      color: var(--text-main);
+      border: none;
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .result-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .result-emoji {
+      font-size: 4rem;
+      margin-bottom: 10px;
+      display: block;
+      animation: bounce 1s infinite alternate;
+    }
+
+    .result-title {
+      font-size: 1.5rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .result-score {
+      font-size: 2.35rem;
+      font-weight: 900;
+      color: var(--sea);
+      margin: 10px 0 4px;
+    }
+
+    .result-grade {
+      display: inline-block;
+      background: var(--gold-light);
+      color: var(--gold-dark);
+      border: 2px solid #FDE68A;
+      font-weight: 900;
+      font-size: 1.05rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .result-desc {
+      font-size: 0.98rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .breakdown-box {
+      background: var(--bg-app);
+      border: 1px solid #E2E8F0;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: left;
+      margin-bottom: 20px;
+      max-height: 300px;
+      overflow-y: auto;
+    }
+
+    .breakdown-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px dashed #E2E8F0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      gap: 8px;
+    }
+
+    .breakdown-row:last-child {
+      border-bottom: none;
+    }
+
+    .mistakes-box {
+      text-align: left;
+      margin-bottom: 20px;
+    }
+
+    .mistakes-header {
+      font-size: 0.85rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #991B1B;
+      margin-bottom: 10px;
+      padding-left: 2px;
+    }
+
+    .mistake-card {
+      background: #FFFBEB;
+      border: 2px solid #FDE68A;
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .mistake-q {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-bottom: 8px;
+    }
+
+    .mistake-line {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .mistake-line.yours {
+      color: #991B1B;
+    }
+
+    .mistake-line.right {
+      color: var(--success-dark);
+    }
+
+    .mistake-trick {
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: #334155;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 8px;
+    }
+
+    .perfect-banner {
+      background: var(--success-light);
+      border: 2px solid var(--success);
+      color: var(--success-dark);
+      border-radius: 16px;
+      padding: 14px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .exam-setup-box {
+      background: var(--bg-card);
+      border-radius: var(--border-radius);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      text-align: center;
+    }
+
+    .exam-options-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 18px 0;
+    }
+
+    @media (max-width: 480px) {
+      .exam-options-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .choice-pill {
+      padding: 13px 6px;
+      border-radius: 14px;
+      border: 2px solid #E2E8F0;
+      background: var(--bg-app);
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .choice-pill.selected {
+      border-color: var(--sea);
+      background: var(--sea-light);
+      color: var(--sea-dark);
+    }
+
+    .reset-zone {
+      text-align: center;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px dashed #CBD5E1;
+    }
+
+    .btn-reset {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 8px 12px;
+    }
+
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-box {
+      background: white;
+      border-radius: 20px;
+      padding: 22px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-8px); }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      top: -10px;
+      z-index: 999;
+      pointer-events: none;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(720deg);
+      }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-left">
+      <a id="btn-index" href="index.html" class="btn-back" title="Volver al índice de asignaturas" aria-label="Volver al índice">🏠</a>
+      <button id="btn-back" class="btn-back hidden" aria-label="Volver atrás">←</button>
+      <div>
+        <div id="header-title" class="app-title">Mitos griegos</div>
+        <div id="header-subtitle" class="app-subtitle">18 capítulos · 10 preguntas por capítulo</div>
+      </div>
+    </div>
+    <div class="stats-pill" title="Puntos conseguidos">
+      <span>⭐</span>
+      <span id="points-display">0</span>
+    </div>
+  </header>
+
+  <main id="app-root"></main>
+
+  <div id="reset-modal" class="modal-overlay hidden">
+    <div class="modal-box">
+      <div style="font-size: 2.5rem; margin-bottom: 8px;">🔄</div>
+      <h3 style="font-size: 1.2rem; font-weight: 900; margin-bottom: 8px;">¿Reiniciar Mitos griegos?</h3>
+      <p style="font-size: 0.92rem; color: var(--text-muted);">Se pondrán a cero los capítulos completados, las medallas y las estrellas.</p>
+      <div class="modal-actions">
+        <button id="btn-cancel-reset" class="btn-secondary" style="margin-top:0;">Cancelar</button>
+        <button id="btn-confirm-reset" class="btn-primary" style="padding:12px;">Sí, reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. LOS 18 CAPÍTULOS EXACTOS DEL ÍNDICE DEL LIBRO (MARIA ANGELIDOU)
+       ========================================================================== */
+    const CAPITULOS_INFO = [
+      {
+        id: 1,
+        pagina: 9,
+        nom: "Urano, Crono y Zeus, padres de los dioses",
+        icona: "⚡",
+        colorBg: "#FEF3C7",
+        colorText: "#B45309",
+        resumen: "Urano encierra a sus hijos en el interior de la Tierra; Crono lo destrona y luego devora a sus propios hijos por miedo a perder el poder, hasta que Rea salva a Zeus en Creta.",
+        clave: "Zeus crece escondido en Creta, obliga a Crono a vomitar a sus hermanos (Hestia, Deméter, Hera, Hades y Poseidón) y vence a los titanes para reinar desde el Olimpo."
+      },
+      {
+        id: 2,
+        pagina: 18,
+        nom: "Hermes, el astuto ladrón",
+        icona: "🪽",
+        colorBg: "#E0F2FE",
+        colorText: "#0369A1",
+        resumen: "Recién nacido en una cueva del monte Cilene, Hermes fabrica una lira con un caparazón de tortuga y roba cincuenta vacas sagradas de su hermano Apolo haciéndolas caminar hacia atrás.",
+        clave: "Ante Zeus, Hermes confiesa su travesura y hace las paces con Apolo regalándole la lira; a cambio recibe el caduceo y se convierte en mensajero de los dioses."
+      },
+      {
+        id: 3,
+        pagina: 25,
+        nom: "Prometeo, el ladrón del fuego",
+        icona: "🔥",
+        colorBg: "#FFE4E6",
+        colorText: "#BE123C",
+        resumen: "Compadecido de los humanos que vivían a oscuras y muertos de frío, el titán Prometeo roba una chispa del carro del Sol dentro de una caña hueca y se la entrega.",
+        clave: "Zeus lo castiga encadenándolo en el Cáucaso, donde un águila le devora el hígado cada día hasta que Hércules rompe sus cadenas."
+      },
+      {
+        id: 4,
+        pagina: 31,
+        nom: "La caja de Pandora",
+        icona: "🏺",
+        colorBg: "#F3E8FF",
+        colorText: "#7E22CE",
+        resumen: "Como venganza por el robo del fuego, Zeus ordena crear a Pandora y la envía a la Tierra con una vasija o caja cerrada que tenía prohibido abrir.",
+        clave: "Vencida por la curiosidad, Pandora levanta la tapa y escapa todos los males del mundo (enfermedades, guerras, envidia), cerrándola justo a tiempo para que dentro quede la esperanza."
+      },
+      {
+        id: 5,
+        pagina: 39,
+        nom: "Deucalión y Pirra",
+        icona: "🌊",
+        colorBg: "#E0F2FE",
+        colorText: "#0369A1",
+        resumen: "Harto de la maldad humana, Zeus envía un diluvio universal de nueve días. Solo sobreviven en una barca Deucalión (hijo de Prometeo) y su esposa Pirra.",
+        clave: "El oráculo les ordena arrojar los «huesos de su madre» tras de sí: comprenden que se refiere a las piedras de la Tierra, de las cuales nacen los nuevos hombres y mujeres."
+      },
+      {
+        id: 6,
+        pagina: 45,
+        nom: "Apolo y Dafne",
+        icona: "🌿",
+        colorBg: "#DCFCE7",
+        colorText: "#15803D",
+        resumen: "Eros se venga de las burlas de Apolo disparándole una flecha de oro (amor apasionado) hacia la ninfa Dafne, y a ella una flecha de plomo (rechazo).",
+        clave: "Cuando Apolo está a punto de alcanzarla, Dafne pide ayuda a su padre, el dios río Peneo, y se transforma en un árbol de laurel, consagrado desde entonces a Apolo."
+      },
+      {
+        id: 7,
+        pagina: 52,
+        nom: "Hércules y la hidra de Lerna",
+        icona: "🐉",
+        colorBg: "#FFE4E6",
+        colorText: "#BE123C",
+        resumen: "En su segundo trabajo, Hércules debe acabar con la hidra del pantano de Lerna, un monstruo venenoso de múltiples cabezas al que le nacen dos por cada una cortada.",
+        clave: "Con la ayuda de su sobrino Yolao, que cauteriza cada cuello con una antorcha ardiendo para impedir que regeneren, Hércules logra derrotarla."
+      },
+      {
+        id: 8,
+        pagina: 58,
+        nom: "El rapto de Europa",
+        icona: "🐂",
+        colorBg: "#FEF3C7",
+        colorText: "#B45309",
+        resumen: "Zeus se enamora de la princesa fenicia Europa y se transforma en un manso y hermoso toro blanco con olor a flores para acercarse a ella en la playa.",
+        clave: "En cuanto Europa sube confiada a su lomo, Zeus se lanza al mar y cruza nadando hasta la isla de Creta, dando su nombre al continente europeo."
+      },
+      {
+        id: 9,
+        pagina: 63,
+        nom: "Teseo y el laberinto de Creta",
+        icona: "🧶",
+        colorBg: "#EEF2FF",
+        colorText: "#4338CA",
+        resumen: "Atenas debía enviar cada cierto tiempo jóvenes como tributo para el Minotauro del rey Minos. Teseo se ofrece voluntario para acabar con el monstruo.",
+        clave: "La princesa Ariadna le entrega un ovillo de hilo para encontrar la salida tras matar al Minotauro; al regresar, Teseo olvida cambiar las velas negras por blancas y su padre Egeo muere."
+      },
+      {
+        id: 10,
+        pagina: 70,
+        nom: "El vuelo de Ícaro",
+        icona: "🪶",
+        colorBg: "#E0F2FE",
+        colorText: "#0369A1",
+        resumen: "Encerrado en Creta por el rey Minos, el inventor Dédalo fabrica dos pares de alas con plumas y cera de abejas para escapar volando junto a su hijo Ícaro.",
+        clave: "Ícaro desobedece el consejo de no volar cerca del sol ni del mar: el calor derrite la cera, se sueltan las plumas y cae al mar (mar de Icaria)."
+      },
+      {
+        id: 11,
+        pagina: 75,
+        nom: "Edipo y el enigma de la Esfinge",
+        icona: "🦁",
+        colorBg: "#FEF3C7",
+        colorText: "#B45309",
+        resumen: "La Esfinge aterroriza Tebas devorando a todo viajero que no acierte su acertijo sobre qué animal camina a 4 patas por la mañana, a 2 al mediodía y a 3 por la noche.",
+        clave: "Edipo responde correctamente («el hombre», en sus tres edades de la vida) y la Esfinge, derrotada, se arroja al vacío liberando la ciudad."
+      },
+      {
+        id: 12,
+        pagina: 81,
+        nom: "El médico Asclepio",
+        icona: "⚕️",
+        colorBg: "#DCFCE7",
+        colorText: "#15803D",
+        resumen: "Hijo de Apolo y educado por el centauro Quirón, Asclepio aprende el arte de curar todas las enfermedades con hierbas y llega incluso a resucitar a los muertos.",
+        clave: "Hades protesta porque su reino se queda vacío y Zeus fulmina a Asclepio con un rayo para mantener el orden natural; su bastón con una serpiente es símbolo de la medicina."
+      },
+      {
+        id: 13,
+        pagina: 87,
+        nom: "La cazadora Atalanta",
+        icona: "🍎",
+        colorBg: "#FFE4E6",
+        colorText: "#BE123C",
+        resumen: "Abandonada al nacer y criada por una osa, Atalanta se convierte en una cazadora invencible y veloz que solo acepta casarse con quien logre ganarle una carrera.",
+        clave: "Hipómenes pide ayuda a Afrodita, quien le entrega tres manzanas de oro; al arrojarlas durante la carrera, Atalanta se detiene a recogerlas y pierde por un instante."
+      },
+      {
+        id: 14,
+        pagina: 93,
+        nom: "El desafío de Aracne",
+        icona: "🕷️",
+        colorBg: "#F3E8FF",
+        colorText: "#7E22CE",
+        resumen: "La joven tejedora Aracne presume de bordar mejor que la propia diosa Atenea y la reta a un concurso de tapices.",
+        clave: "Aracne teje un tapiz perfecto pero ofensivo para los dioses; enfurecida, Atenea rompe el telar y transforma a Aracne en una araña condenada a tejer eternamente."
+      },
+      {
+        id: 15,
+        pagina: 100,
+        nom: "El oro de Midas",
+        icona: "👑",
+        colorBg: "#FEF3C7",
+        colorText: "#B45309",
+        resumen: "Por haber tratado bien a Sileno, Dioniso concede al rey Midas el deseo que pida: convertir en oro todo lo que toque.",
+        clave: "El don se vuelve maldición cuando la comida, la bebida y hasta su propia hija se vuelven de oro; arrepentido, se lava en el río Pactolo para deshacer el hechizo."
+      },
+      {
+        id: 16,
+        pagina: 105,
+        nom: "Perseo y la cabeza de Medusa",
+        icona: "🛡️",
+        colorBg: "#EEF2FF",
+        colorText: "#4338CA",
+        resumen: "Para salvar a su madre Dánae del rey Polidectes, Perseo acepta el reto de traer la cabeza de Medusa, una gorgona cuya mirada convierte en piedra.",
+        clave: "Equipado con sandalias aladas, casco de invisibilidad, zurrón y un escudo pulido como espejo para mirarla por el reflejo, Perseo logra decapitarla."
+      },
+      {
+        id: 17,
+        pagina: 114,
+        nom: "Orfeo en el infierno",
+        icona: "🎶",
+        colorBg: "#F3E8FF",
+        colorText: "#7E22CE",
+        resumen: "Tras morir su esposa Eurídice por la mordedura de una serpiente, el músico Orfeo baja al inframundo y conmueve con su lira a Hades y Perséfone.",
+        clave: "Le permiten llevársela de vuelta con una única condición: no mirar atrás hasta salir a la luz del sol. Orfeo duda en el último instante, se gira y la pierde para siempre."
+      },
+      {
+        id: 18,
+        pagina: 119,
+        nom: "Ulises y el caballo de Troya",
+        icona: "🐴",
+        colorBg: "#FFE4E6",
+        colorText: "#BE123C",
+        resumen: "Tras diez años de asedio sin éxito a Troya, el astuto Ulises idea construir un gigantesco caballo de madera hueco con guerreros griegos escondidos dentro.",
+        clave: "Los griegos fingen marcharse, los troyanos meten el caballo en la ciudad como trofeo y por la noche los guerreros salen, abren las puertas y conquistan Troya."
+      }
+    ];
+
+    /* ==========================================================================
+       2. BANCO DE 180 PREGUNTAS (10 PREGUNTAS EXACTAS POR CADA UNO DE LOS 18 CAPÍTULOS)
+       ========================================================================== */
+    const PREGUNTES_BANC = [
+      // ==================== CAPÍTULO 1 ====================
+      {"id": 101, "bloc": 1, "tag": "Cap. 1 · Urano, Crono y Zeus", "pregunta": "¿Quiénes fueron los primeros gobernantes del universo en el inicio del mito?", "opcions": ["Urano (el Cielo) y Gea (la Tierra)", "Crono (el Tiempo) y Rea (la Fertilidad)", "Zeus (el Rayo) y Hera (el Matrimonio)", "Océano (las Aguas) y Tetis (el Mar)"], "correcta": 0, "truc": "Urano representaba el cielo estrellado y Gea la madre Tierra; de su unión nacieron los titanes y los cíclopes."},
+      {"id": 102, "bloc": 1, "tag": "Cap. 1 · Urano, Crono y Zeus", "pregunta": "¿Qué hacía Urano con sus hijos recién nacidos porque temía que le quitaran el poder?", "opcions": ["Los desterraba a una isla desierta lejos del Olimpo", "Los encerraba en las profundidades oscuras de la Tierra (Gea)", "Los entregaba a los cíclopes para que los vigilaran", "Los convertía en constelaciones en el cielo nocturno"], "correcta": 1, "truc": "Urano odiaba a sus hijos y los mantenía ocultos dentro de Gea, causándole un enorme sufrimiento."},
+      {"id": 103, "bloc": 1, "tag": "Cap. 1 · Urano, Crono y Zeus", "pregunta": "¿Cuál de los titanes se atrevió a enfrentarse a Urano y destronarlo?", "opcions": ["Prometeo, el mayor y más astuto de los titanes", "Crono, el menor y más ambicioso de los titanes", "Atlas, el más fuerte de todos los hermanos", "Hiperión, el señor de la luz celestial"], "correcta": 1, "truc": "Crono aceptó la hoz fabricada por su madre Gea y venció a su padre Urano."},
+      {"id": 104, "bloc": 1, "tag": "Cap. 1 · Urano, Crono y Zeus", "pregunta": "¿Por qué Crono empezó a devorar a todos sus hijos nada más nacer?", "opcions": ["Porque Rea le aseguró que así absorbería su fuerza divina", "Porque le profetizaron que uno de sus hijos lo destronaría", "Porque Urano le lanzó esa maldición antes de perder el trono", "Porque temía que se aliaran con los cíclopes contra él"], "correcta": 1, "truc": "Urano y Gea le advirtieron que sufriría el mismo destino que su padre y sería derrocado por un hijo suyo."},
+      {"id": 105, "bloc": 1, "tag": "Cap. 1 · Urano, Crono y Zeus", "pregunta": "¿Cómo logró Rea salvar a su hijo menor, Zeus, de ser devorado por Crono?", "opcions": ["Lo escondió en el fondo del océano bajo la protección de Tetis", "Dio a Crono una piedra en pañales y ocultó a Zeus en Creta", "Lo entregó a Prometeo para que lo criara lejos del cielo", "Engañó a Crono haciéndole creer que el niño había muerto al nacer"], "correcta": 1, "truc": "Crono se tragó la piedra sin darse cuenta y Zeus fue criado en secreto en una cueva de Creta."},
+      {"id": 106, "bloc": 1, "tag": "Cap. 1 · Urano, Crono y Zeus", "pregunta": "¿Quiénes cuidaron y alimentaron al pequeño Zeus mientras crecía escondido en Creta?", "opcions": ["Las ninfas del bosque y la cabra Amaltea con leche y miel", "Un grupo de centauros sabios liderados por el maestro Quirón", "Los cíclopes herreros en el interior de una cueva volcánica", "Las tres Grayas junto a las sacerdotisas del templo de Delfos"], "correcta": 0, "truc": "Las ninfas de Creta lo cuidaron y los guerreros curetes hacían ruido con sus escudos para tapar su llanto."},
+      {"id": 107, "bloc": 1, "tag": "Cap. 1 · Urano, Crono y Zeus", "pregunta": "¿Cómo consiguió Zeus rescatar a sus cinco hermanos del interior de Crono?", "opcions": ["Abriéndole el costado con la misma hoz con la que venció a Urano", "Dándole una pócima que hizo que vomitara la piedra y a sus hijos", "Obligándolo a rendirse tras encerrarlo en las cuevas del Tártaro", "Pidiendo a Rea que le preparara un sueño profundo para liberarlos"], "correcta": 1, "truc": "Con una pócima preparada por Metis, Crono devolvió primero la piedra y luego a Poseidón, Hades, Hera, Deméter y Hestia."},
+      {"id": 108, "bloc": 1, "tag": "Cap. 1 · Urano, Crono y Zeus", "pregunta": "¿Qué armas fabricaron los cíclopes para ayudar a Zeus en su guerra contra Crono?", "opcions": ["El rayo y el relámpago ardiente", "Un arco de oro y flechas infalibles", "Una espada irrompible y un escudo espejo", "Un tridente de bronce y un casco invisible"], "correcta": 0, "truc": "Agradecidos por haber sido liberados, los cíclopes regalaron a Zeus el rayo, a Poseidón el tridente y a Hades el casco de invisibilidad."},
+      {"id": 109, "bloc": 1, "tag": "Cap. 1 · Urano, Crono y Zeus", "pregunta": "¿Dónde establecieron su morada Zeus y los nuevos dioses tras vencer a los titanes?", "opcions": ["En la cima nevada del monte Olimpo", "En las cumbres sagradas del monte Parnaso", "En un palacio fortificado de la isla de Creta", "En las montañas rocosas del Cáucaso"], "correcta": 0, "truc": "Desde la cima del monte Olimpo gobernaron el mundo los llamados dioses olímpicos."},
+      {"id": 110, "bloc": 1, "tag": "Cap. 1 · Urano, Crono y Zeus", "pregunta": "¿Cómo se repartieron el mundo Zeus y sus dos hermanos varones tras la victoria?", "opcions": ["Zeus el cielo, Poseidón el mar y Hades el inframundo", "Zeus el mar, Hades el cielo y Poseidón las tierras firmes", "Zeus la tierra, Poseidón las islas y Hades las montañas", "Zeus el Olimpo, Poseidón los ríos y Hades los bosques"], "correcta": 0, "truc": "Echaron a suertes los dominios: el cielo correspondió a Zeus, los mares a Poseidón y el reino de los muertos a Hades."},
+      // ==================== CAPÍTULO 2 ====================
+      {"id": 201, "bloc": 2, "tag": "Cap. 2 · Hermes, el astuto ladrón", "pregunta": "¿Quiénes eran los padres del dios Hermes?", "opcions": ["Zeus y la ninfa Maya en el monte Cilene", "Crono y la titánide Rea en la isla de Creta", "Apolo y la ninfa Dafne junto al río Peneo", "Zeus y la princesa Europa en las playas de Fenicia"], "correcta": 0, "truc": "Hermes nació en secreto en una cueva del monte Cilene, hijo de Zeus y Maya."},
+      {"id": 202, "bloc": 2, "tag": "Cap. 2 · Hermes, el astuto ladrón", "pregunta": "¿Qué instrumento musical inventó Hermes el mismo día en que nació?", "opcions": ["Una flauta doble hecha con cañas del río", "Una lira fabricada con el caparazón de una tortuga", "Un arpa dorada con siete cuerdas de plata", "Una trompeta construida con una caracola marina"], "correcta": 1, "truc": "Al salir de la cueva encontró una tortuga, vació su caparazón, tensó cuerdas de tripa de oveja y creó la primera lira."},
+      {"id": 203, "bloc": 2, "tag": "Cap. 2 · Hermes, el astuto ladrón", "pregunta": "¿Qué le robó el pequeño Hermes a su hermano mayor, el dios Apolo?", "opcions": ["El carro ardiente con el que cruzaba el cielo", "Cincuenta vacas sagradas de su rebaño", "El arco de plata y su carcaj de flechas", "La corona de laurel de su templo sagrado"], "correcta": 1, "truc": "Hermes separó cincuenta reses blancas del rebaño de Apolo y se las llevó escondidas."},
+      {"id": 204, "bloc": 2, "tag": "Cap. 2 · Hermes, el astuto ladrón", "pregunta": "¿Qué truco ingenioso usó Hermes para que Apolo no pudiera seguir las huellas?", "opcions": ["Hizo caminar las vacas hacia atrás y borró sus propias pisadas", "Las subió a una barca para cruzar el río sin tocar la tierra", "Les envolvió las pezuñas con pieles de oveja y hojas secas", "Las guió por encima de las rocas duras para no dejar rastro"], "correcta": 0, "truc": "Al hacerlas andar de espaldas, las pezuñas parecían dirigirse hacia el prado en lugar de alejarse de él."},
+      {"id": 205, "bloc": 2, "tag": "Cap. 2 · Hermes, el astuto ladrón", "pregunta": "¿Qué hizo Hermes después de esconder las vacas en una cueva?", "opcions": ["Huyó hacia Creta para pedir protección a su madre Maya", "Volvió a su cuna y se envolvió fingiendo ser un bebé inocente", "Se presentó en el Olimpo para confesar la broma a Zeus", "Las ofreció como regalo a los pastores de las montañas"], "correcta": 1, "truc": "Cuando su madre Maya le riñó, él regresó tranquilamente a su cuna como si hubiera estado durmiendo todo el día."},
+      {"id": 206, "bloc": 2, "tag": "Cap. 2 · Hermes, el astuto ladrón", "pregunta": "¿Cómo descubrió Apolo que había sido el recién nacido Hermes quien le robó?", "opcions": ["Por sus dotes adivinatorias y el testimonio de un anciano pastor", "Porque encontró el caparazón de tortuga junto a la cueva", "Porque una de las vacas escapó y regresó sola al prado", "Porque Zeus le reveló desde el Olimpo dónde estaba el ladrón"], "correcta": 0, "truc": "Apolo siguió las pistas y, como dios de la adivinación, supo enseguida quién era el culpable."},
+      {"id": 207, "bloc": 2, "tag": "Cap. 2 · Hermes, el astuto ladrón", "pregunta": "¿Cómo reaccionó Zeus cuando Apolo llevó a Hermes ante su trono en el Olimpo?", "opcions": ["Lo castigó a servir como pastor durante un año entero", "Se echó a reír por la astucia del niño y pidió hacer las paces", "Lo encerró en una cueva oscura hasta que devolviera todo", "Le prohibió volver a salir de la morada de su madre Maya"], "correcta": 1, "truc": "A Zeus le hizo gracia el ingenio de su hijo pequeño y pidió que devolviera el ganado a su hermano."},
+      {"id": 208, "bloc": 2, "tag": "Cap. 2 · Hermes, el astuto ladrón", "pregunta": "¿Cómo logró Hermes calmar definitivamente el enfado de Apolo?", "opcions": ["Devolviéndole el doble de reses de los prados de Cilene", "Tocando la lira que había inventado y regalándosela", "Prometiendo cuidar su rebaño durante cien estaciones", "Fabricándole unas sandalias aladas para viajar más rápido"], "correcta": 1, "truc": "Apolo quedó tan fascinado por la música de la lira que cambió sin dudar las vacas por el instrumento."},
+      {"id": 209, "bloc": 2, "tag": "Cap. 2 · Hermes, el astuto ladrón", "pregunta": "¿Qué cargo importante dio Zeus a Hermes en el Olimpo?", "opcions": ["Mensajero de los dioses y protector de los viajeros", "Guardián de las puertas del inframundo y los muertos", "Herrero encargado de forjar los rayos en el volcán", "Juez supremo de los concursos musicales del Olimpo"], "correcta": 0, "truc": "Zeus le entregó sandalias aladas y un sombrero alado para llevar sus mensajes a toda velocidad."},
+      {"id": 210, "bloc": 2, "tag": "Cap. 2 · Hermes, el astuto ladrón", "pregunta": "¿Qué vara mágica recibió Hermes como símbolo de paz y mensajero?", "opcions": ["El tridente de tres puntas forjado por los cíclopes", "El caduceo, una vara con dos serpientes entrelazadas", "La lanza dorada con punta de fuego del carro solar", "El bastón de madera de laurel consagrado a Apolo"], "correcta": 1, "truc": "El caduceo es el bastón alado rodeado por dos serpientes que distingue siempre a Hermes."},
+      // ==================== CAPÍTULO 3 ====================
+      {"id": 301, "bloc": 3, "tag": "Cap. 3 · Prometeo, el ladrón del fuego", "pregunta": "¿Qué relación especial tenía el titán Prometeo con los seres humanos?", "opcions": ["Los consideraba inferiores y quería mantenerlos en cuevas", "Sentía gran afecto por ellos y quería ayudarlos a progresar", "Los temía porque sabía que algún día desafiarían al Olimpo", "Los ignoraba hasta que Zeus le ordenó vigilar la Tierra"], "correcta": 1, "truc": "Prometeo veía que los hombres estaban indefensos frente al frío, la oscuridad y las fieras."},
+      {"id": 302, "bloc": 3, "tag": "Cap. 3 · Prometeo, el ladrón del fuego", "pregunta": "¿Por qué Zeus no quería que los humanos tuvieran fuego?", "opcions": ["Porque creía que incendiarían los bosques y templos sagrados", "Porque temía que se volvieran tan poderosos como los dioses", "Porque en el Olimpo apenas quedaban brasas para los inmortales", "Porque los humanos habían rechazado rendirle culto en Atenas"], "correcta": 1, "truc": "El fuego era un privilegio exclusivo de los inmortales que daba poder sobre la naturaleza."},
+      {"id": 303, "bloc": 3, "tag": "Cap. 3 · Prometeo, el ladrón del fuego", "pregunta": "¿De dónde robó Prometeo la chispa de fuego?", "opcions": ["De la rueda ardiente del carro del Sol", "De la fragua subterránea del dios Hefesto", "De un árbol alcanzado por un rayo de Zeus", "De una antorcha encendida en el monte Olimpo"], "correcta": 0, "truc": "Subió en silencio hasta el cielo y tomó una brasa de la rueda del carro solar."},
+      {"id": 304, "bloc": 3, "tag": "Cap. 3 · Prometeo, el ladrón del fuego", "pregunta": "¿Dónde escondió Prometeo la brasa robada para bajarla sin que se apagara?", "opcions": ["Dentro de un casco de bronce cerrado con barro", "En el interior hueco de una caña gigante (férula)", "Envuelta en hojas secas dentro de un zurrón de piel", "En el fondo de una vasija de arcilla bien tapada"], "correcta": 1, "truc": "La médula seca del interior de la caña conservó la brasa encendida durante todo el descenso."},
+      {"id": 305, "bloc": 3, "tag": "Cap. 3 · Prometeo, el ladrón del fuego", "pregunta": "¿Cómo descubrió Zeus que Prometeo había desobedecido su orden?", "opcions": ["Vio desde el Olimpo el resplandor de miles de hogueras", "Hermes bajó a la Tierra y le informó del robo esa noche", "El carro del Sol perdió parte de su brillo al amanecer", "Epimeteo acudió al Olimpo a pedir perdón por su hermano"], "correcta": 0, "truc": "Al mirar hacia la Tierra por la noche, Zeus vio las llamas brillando en las aldeas humanas."},
+      {"id": 306, "bloc": 3, "tag": "Cap. 3 · Prometeo, el ladrón del fuego", "pregunta": "¿Qué permitió hacer el fuego a los seres humanos?", "opcions": ["Calentarse, cocinar alimentos y forjar herramientas de metal", "Construir alas para elevarse hasta las puertas del Olimpo", "Fabricar pócimas mágicas para volverse inmortales", "Ahuyentar para siempre a todos los dioses de la Tierra"], "correcta": 0, "truc": "Gracias al fuego nació la civilización y los hombres dejaron de vivir escondidos en cuevas."},
+      {"id": 307, "bloc": 3, "tag": "Cap. 3 · Prometeo, el ladrón del fuego", "pregunta": "¿A qué lugar apartadísimo ordenó Zeus encadenar a Prometeo como castigo?", "opcions": ["A una roca escarpada en las montañas del Cáucaso", "A un acantilado solitario en la isla de Creta", "A una columna de bronce en el fondo del Tártaro", "A un peñasco batido por las olas del mar Egeo"], "correcta": 0, "truc": "Hefesto, el dios herrero, tuvo que forjar cadenas irrompibles para sujetarlo a la cumbre del Cáucaso."},
+      {"id": 308, "bloc": 3, "tag": "Cap. 3 · Prometeo, el ladrón del fuego", "pregunta": "¿Qué tormento diario sufría Prometeo mientras estaba encadenado en la roca?", "opcions": ["Un águila gigante bajaba cada día a devorarle el hígado", "Una tormenta de granizo y rayos lo golpeaba sin descanso", "Una serpiente venenosa le mordía los pies cada mañana", "El calor del sol abrasaba sus cadenas hasta quemarle la piel"], "correcta": 0, "truc": "Por la noche su hígado volvía a regenerarse por ser inmortal, y al día siguiente el águila regresaba."},
+      {"id": 309, "bloc": 3, "tag": "Cap. 3 · Prometeo, el ladrón del fuego", "pregunta": "¿Qué héroe liberó finalmente a Prometeo matando al águila con una flecha?", "opcions": ["Teseo, tras regresar vencedor del laberinto de Creta", "Hércules, durante su viaje hacia el jardín de las Hespérides", "Perseo, cuando volaba con las sandalias aladas de Hermes", "Ulises, en su largo regreso después de la guerra de Troya"], "correcta": 1, "truc": "Siglos después, Hércules pasó por el Cáucaso, abatió al águila y rompió las cadenas del titán."},
+      {"id": 310, "bloc": 3, "tag": "Cap. 3 · Prometeo, el ladrón del fuego", "pregunta": "¿Qué significa el nombre «Prometeo» en griego?", "opcions": ["El que piensa antes (previsor)", "El que piensa después (impulsivo)", "El portador de la llama sagrada", "El amigo fiel de los mortales"], "correcta": 0, "truc": "Prometeo era conocido por su inteligencia y capacidad para prever el futuro, a diferencia de su hermano Epimeteo («el que piensa después»)."},
+      // ==================== CAPÍTULO 4 ====================
+      {"id": 401, "bloc": 4, "tag": "Cap. 4 · La caja de Pandora", "pregunta": "¿A quién encargó Zeus moldear con barro y agua a la primera mujer de la Tierra?", "opcions": ["A Hefesto, el dios herrero del Olimpo", "A Prometeo, el titán amigo de los hombres", "A Dédalo, el genial arquitecto de Creta", "A Apolo, el dios de las artes y la belleza"], "correcta": 0, "truc": "Hefesto modeló su cuerpo a imagen de las diosas inmortales."},
+      {"id": 402, "bloc": 4, "tag": "Cap. 4 · La caja de Pandora", "pregunta": "¿Por qué recibió el nombre de «Pandora»?", "opcions": ["Porque significaba «la que posee todos los dones»", "Porque fue moldeada con arcilla del monte Parnaso", "Porque debía custodiar la vasija de los cuatro vientos", "Porque fue enviada como mensajera de paz a Atenas"], "correcta": 0, "truc": "Atenea la vistió, Afrodita le dio belleza, Apolo música y Hermes astucia y curiosidad."},
+      {"id": 403, "bloc": 4, "tag": "Cap. 4 · La caja de Pandora", "pregunta": "¿Con quién se casó Pandora al llegar a la Tierra?", "opcions": ["Con Epimeteo, el hermano de Prometeo", "Con Deucalión, el hijo mayor de Prometeo", "Con Teseo, el joven príncipe de Atenas", "Con Hipómenes, el vencedor de Atalanta"], "correcta": 0, "truc": "Aunque Prometeo había advertido a Epimeteo que no aceptara ningún regalo de Zeus, Epimeteo quedó fascinado por Pandora y se casó con ella."},
+      {"id": 404, "bloc": 4, "tag": "Cap. 4 · La caja de Pandora", "pregunta": "¿Qué objeto misterioso acompañaba a Pandora con la orden de no abrirlo jamás?", "opcions": ["Una caja o vasija (ánfora) sellada", "Un cofre de bronce con tres cerraduras", "Un espejo de plata cubierto con un velo", "Un pergamino cerrado con el sello de Zeus"], "correcta": 0, "truc": "En la tradición griega era una gran tinaja o caja sellada que despertaba una curiosidad irresistible."},
+      {"id": 405, "bloc": 4, "tag": "Cap. 4 · La caja de Pandora", "pregunta": "¿Cómo vivían los seres humanos antes de que Pandora abriera la caja?", "opcions": ["En paz, sin enfermedades, sin vejez ni sufrimientos", "Trabajando sin descanso para levantar templos a Zeus", "Escondidos en cuevas por miedo a los monstruos marinos", "Enfrentados en continuas guerras entre las ciudades"], "correcta": 0, "truc": "Hasta ese momento la humanidad no conocía el dolor, la tristeza ni las enfermedades."},
+      {"id": 406, "bloc": 4, "tag": "Cap. 4 · La caja de Pandora", "pregunta": "¿Qué impulsó finalmente a Pandora a levantar la tapa de la caja?", "opcions": ["Una curiosidad irresistible por saber qué guardaba dentro", "Un consejo de Epimeteo para comprobar si había joyas", "Un golpe accidental al tropezar mientras limpiaba la casa", "Unas voces desde el interior que pedían ayuda para salir"], "correcta": 0, "truc": "Hermes había puesto en su corazón el deseo irreprimible de curiosear."},
+      {"id": 407, "bloc": 4, "tag": "Cap. 4 · La caja de Pandora", "pregunta": "¿Qué salió volando de la caja en cuanto Pandora la abrió?", "opcions": ["Todos los males y desgracias del mundo", "Una bandada de cuervos negros enviados por Hades", "Una nube de ceniza que apagó todas las hogueras", "Un ejército de sombras salidas del inframundo"], "correcta": 0, "truc": "Una nube oscura de males escapó y se extendió por toda la Tierra."},
+      {"id": 408, "bloc": 4, "tag": "Cap. 4 · La caja de Pandora", "pregunta": "¿Qué fue lo único que quedó atrapado en el fondo cuando Pandora cerró la tapa?", "opcions": ["La esperanza", "La sabiduría", "La paciencia", "La amistad"], "correcta": 0, "truc": "La esperanza quedó dentro para ayudar a los seres humanos a soportar todos los males que habían salido."},
+      {"id": 409, "bloc": 4, "tag": "Cap. 4 · La caja de Pandora", "pregunta": "¿Por qué Zeus diseñó todo el plan de Pandora?", "opcions": ["Para castigar a los hombres por aceptar el fuego robado", "Para obligar a Prometeo a revelar dónde estaba el rayo", "Para comprobar si Epimeteo obedecía los consejos divinos", "Para poblar la Tierra después del gran diluvio universal"], "correcta": 0, "truc": "Fue la venganza indirecta de Zeus contra la humanidad."},
+      {"id": 410, "bloc": 4, "tag": "Cap. 4 · La caja de Pandora", "pregunta": "¿Qué expresión actual proviene directamente de este mito?", "opcions": ["«Abrir la caja de Pandora» (destapar muchos problemas)", "«Tener el toque de Midas» (convertir todo en riqueza)", "«Seguir el hilo de Ariadna» (hallar una salida difícil)", "«Volar cerca del sol» (arriesgarse con imprudencia)"], "correcta": 0, "truc": "Hoy se usa «abrir la caja de Pandora» cuando una acción aparentemente pequeña desencadena muchos problemas."},
+      // ==================== CAPÍTULO 5 ====================
+      {"id": 501, "bloc": 5, "tag": "Cap. 5 · Deucalión y Pirra", "pregunta": "¿Por qué decidió Zeus destruir a la humanidad mediante un diluvio universal?", "opcions": ["Porque los hombres se habían vuelto malvados e injustos", "Porque habían dejado de encender fuego en los altares", "Porque Poseidón quería ampliar los límites de sus mares", "Porque los humanos intentaron escalar el monte Olimpo"], "correcta": 0, "truc": "Zeus bajó a la Tierra disfrazado y comprobó que los humanos solo cometían crímenes y maldades."},
+      {"id": 502, "bloc": 5, "tag": "Cap. 5 · Deucalión y Pirra", "pregunta": "¿Quién avisó a Deucalión para que construyera una barca antes de la lluvia?", "opcions": ["Su padre, el titán Prometeo", "Su tío Epimeteo desde Atenas", "La diosa Atenea en un sueño", "El oráculo del templo de Delfos"], "correcta": 0, "truc": "Prometeo, que conocía el futuro, advirtió a su hijo Deucalión para que preparara una embarcación con víveres."},
+      {"id": 503, "bloc": 5, "tag": "Cap. 5 · Deucalión y Pirra", "pregunta": "¿Cómo se llamaba la esposa de Deucalión que se salvó junto a él?", "opcions": ["Pirra, hija de Epimeteo y Pandora", "Eurídice, la esposa del músico Orfeo", "Ariadna, la princesa de la isla de Creta", "Andrómeda, la princesa salvada por Perseo"], "correcta": 0, "truc": "Deucalión y Pirra fueron la única pareja justa que sobrevivió a la inundación."},
+      {"id": 504, "bloc": 5, "tag": "Cap. 5 · Deucalión y Pirra", "pregunta": "¿Cuántos días y noches duró la lluvia torrencial del diluvio según el relato?", "opcions": ["Nueve días y nueve noches", "Siete días y siete noches", "Doce días y doce noches", "Cuarenta días y cuarenta noches"], "correcta": 0, "truc": "Durante nueve días y nueve noches las aguas cubrieron llanuras, bosques y montañas."},
+      {"id": 505, "bloc": 5, "tag": "Cap. 5 · Deucalión y Pirra", "pregunta": "¿En qué monte encalló finalmente la barca de Deucalión y Pirra?", "opcions": ["En la cima del monte Parnaso", "En las laderas del monte Olimpo", "En la cumbre del monte Cáucaso", "En las rocas del monte Cilene"], "correcta": 0, "truc": "Al retirarse el agua, la barca tocó tierra en las cumbres del monte Parnaso."},
+      {"id": 506, "bloc": 5, "tag": "Cap. 5 · Deucalión y Pirra", "pregunta": "¿Qué sintieron Deucalión y Pirra al verse completamente solos en el mundo?", "opcions": ["Una profunda tristeza y pidieron ayuda para poblar la Tierra", "Alivio por haber escapado de la maldad de los demás hombres", "Temor de que Zeus enviara una segunda tormenta sobre ellos", "Deseos de navegar hasta Creta para buscar otros supervivientes"], "correcta": 0, "truc": "Acudieron a un templo cubierto de musgo para suplicar que la humanidad pudiera renacer."},
+      {"id": 507, "bloc": 5, "tag": "Cap. 5 · Deucalión y Pirra", "pregunta": "¿Qué enigmática respuesta les dio el oráculo de Temis?", "opcions": ["«Arrojad los huesos de vuestra madre tras de vosotros»", "«Sembrad semillas de laurel en la orilla del río»", "«Moldead figuras de barro y pedid fuego a Prometeo»", "«Subid hasta la cumbre más alta sin mirar atrás»"], "correcta": 0, "truc": "Al principio Pirra se horrorizó pensando en los huesos de su madre fallecida."},
+      {"id": 508, "bloc": 5, "tag": "Cap. 5 · Deucalión y Pirra", "pregunta": "¿Quién descifró el verdadero significado de «los huesos de vuestra madre»?", "opcions": ["Deucalión, al entender que la Tierra es madre y las piedras sus huesos", "Pirra, al recordar una profecía que le contó su madre Pandora", "Hermes, que bajó del Olimpo para explicarles las palabras del oráculo", "Prometeo, que les habló desde las montañas donde estaba encadenado"], "correcta": 0, "truc": "Deucalión explicó a Pirra que Gea (la Tierra) es nuestra madre común y las piedras son sus huesos."},
+      {"id": 509, "bloc": 5, "tag": "Cap. 5 · Deucalión y Pirra", "pregunta": "¿Qué ocurrió con las piedras que Deucalión y Pirra fueron arrojando?", "opcions": ["De las de Deucalión nacieron hombres y de las de Pirra mujeres", "Todas se convirtieron en guerreros armados con escudos de bronce", "Se transformaron en árboles frutales para alimentar a la pareja", "Brotaron fuentes de agua dulce en cada lugar donde cayeron"], "correcta": 0, "truc": "Las piedras se ablandaron, tomaron forma humana y dieron origen a una nueva humanidad."},
+      {"id": 510, "bloc": 5, "tag": "Cap. 5 · Deucalión y Pirra", "pregunta": "¿Por qué decía el mito que los nuevos seres humanos eran resistentes y trabajadores?", "opcions": ["Porque habían nacido de las duras piedras de la Tierra", "Porque habían sobrevivido nueve días sobre las olas del mar", "Porque fueron bendecidos por Hefesto y Atenea al nacer", "Porque crecieron en las cumbres frías del monte Parnaso"], "correcta": 0, "truc": "El relato explica simbólicamente el origen de la resistencia humana a partir de la roca."},
+      // ==================== CAPÍTULO 6 ====================
+      {"id": 601, "bloc": 6, "tag": "Cap. 6 · Apolo y Dafne", "pregunta": "¿De qué se burló Apolo provocando el enfado del pequeño dios Eros?", "opcions": ["De que Eros usara un arco pequeño como si fuera un juguete", "De que Eros no supiera tocar la lira con la misma maestría", "De que Eros necesitara alas para desplazarse por el cielo", "De que Eros no hubiera vencido nunca a ningún monstruo"], "correcta": 0, "truc": "Apolo acababa de matar a la serpiente Pitón y se creía el único digno de llevar arco."},
+      {"id": 602, "bloc": 6, "tag": "Cap. 6 · Apolo y Dafne", "pregunta": "¿Qué dos flechas distintas preparó Eros para vengarse de Apolo?", "opcions": ["Una flecha de oro para el amor y otra de plomo para el rechazo", "Una flecha de fuego para la pasión y otra de hielo para el olvido", "Una flecha de plata para el sueño y otra de bronce para el miedo", "Una flecha invisible para Apolo y otra envenenada para Dafne"], "correcta": 0, "truc": "Eros disparó la de oro al corazón de Apolo y la de plomo al corazón de la ninfa Dafne."},
+      {"id": 603, "bloc": 6, "tag": "Cap. 6 · Apolo y Dafne", "pregunta": "¿Quién era el padre de la ninfa Dafne?", "opcions": ["El dios río Peneo", "El dios río Pactolo", "El rey Agenor de Fenicia", "El sabio centauro Quirón"], "correcta": 0, "truc": "Dafne era una ninfa libre que amaba correr por los bosques y no quería casarse con nadie."},
+      {"id": 604, "bloc": 6, "tag": "Cap. 6 · Apolo y Dafne", "pregunta": "¿Cómo reaccionó Dafne cada vez que Apolo intentaba acercarse a hablarle?", "opcions": ["Huía corriendo a toda velocidad por el bosque llena de rechazo", "Se escondía en el fondo de las aguas del río de su padre", "Le disparaba flechas desde los árboles para mantenerlo lejos", "Le pedía a Artemisa que la ocultara bajo una nube espesa"], "correcta": 0, "truc": "Por efecto de la flecha de plomo, Dafne sentía horror ante la idea de ser alcanzada por él."},
+      {"id": 605, "bloc": 6, "tag": "Cap. 6 · Apolo y Dafne", "pregunta": "¿A quién pidió auxilio Dafne cuando estaba agotada y Apolo casi la tocaba?", "opcions": ["A su padre, el dios río Peneo, pidiéndole cambiar su forma", "A la diosa Atenea, rogándole que detuviera los pasos de Apolo", "A Eros, suplicándole que le quitara la flecha del corazón", "A Zeus, pidiéndole que la convirtiera en una estrella del cielo"], "correcta": 0, "truc": "Al llegar a la orilla del río, suplicó a su padre que la librara de aquella persecución."},
+      {"id": 606, "bloc": 6, "tag": "Cap. 6 · Apolo y Dafne", "pregunta": "¿En qué se transformó Dafne delante de los ojos de Apolo?", "opcions": ["En un árbol de laurel", "En un olivo silvestre", "En una fuente cristalina", "En un ciprés de hojas oscuras"], "correcta": 0, "truc": "Sus pies echaron raíces, su cuerpo se cubrió de corteza y sus cabellos se convirtieron en hojas verdes de laurel."},
+      {"id": 607, "bloc": 6, "tag": "Cap. 6 · Apolo y Dafne", "pregunta": "¿Qué significa el nombre «Dafne» en griego?", "opcions": ["Laurel", "Ninfa", "Manantial", "Corona"], "correcta": 0, "truc": "En griego antiguo, «dáphne» significa precisamente laurel."},
+      {"id": 608, "bloc": 6, "tag": "Cap. 6 · Apolo y Dafne", "pregunta": "¿Qué prometió Apolo al abrazar el tronco del árbol en que se convirtió Dafne?", "opcions": ["Que el laurel sería su árbol sagrado y coronaría a los vencedores", "Que trasplantaría el árbol a los jardines del monte Olimpo", "Que nunca volvería a usar su arco ni sus flechas en el bosque", "Que cuidaría las aguas del río Peneo durante toda la eternidad"], "correcta": 0, "truc": "Apolo tejió una corona con sus hojas y decretó que fuera símbolo eterno de gloria."},
+      {"id": 609, "bloc": 6, "tag": "Cap. 6 · Apolo y Dafne", "pregunta": "¿Qué característica tienen las hojas del laurel que recuerda la juventud de Apolo?", "opcions": ["Se mantienen siempre verdes durante todo el año", "Desprenden un aroma dulce cada vez que sale el sol", "Crecen de dos en dos formando una corona natural", "Resisten el fuego de los rayos sin llegar a quemarse"], "correcta": 0, "truc": "El laurel es un árbol de hoja perenne que nunca pierde su verdor."},
+      {"id": 610, "bloc": 6, "tag": "Cap. 6 · Apolo y Dafne", "pregunta": "¿Qué lección aprendió Apolo tras lo sucedido con Eros y Dafne?", "opcions": ["Que nadie debe burlarse del poder del amor, ni siquiera un dios", "Que las flechas de plomo son más fuertes que las de oro", "Que las ninfas de los ríos nunca abandonan sus bosques", "Que ningún dios debe competir en velocidad con los mortales"], "correcta": 0, "truc": "Ni la sabiduría ni la fuerza de Apolo pudieron vencer el efecto de las flechas de Eros."},
+      // ==================== CAPÍTULO 7 ====================
+      {"id": 701, "bloc": 7, "tag": "Cap. 7 · Hércules y la hidra de Lerna", "pregunta": "¿Qué rey ordenó a Hércules realizar doce trabajos imposibles, entre ellos matar a la hidra?", "opcions": ["El rey Euristeo de Tirinto", "El rey Minos de Creta", "El rey Egeo de Atenas", "El rey Agenor de Fenicia"], "correcta": 0, "truc": "Hércules debía obedecer las doce pruebas impuestas por Euristeo."},
+      {"id": 702, "bloc": 7, "tag": "Cap. 7 · Hércules y la hidra de Lerna", "pregunta": "¿Dónde habitaba la terrible hidra de Lerna?", "opcions": ["En un pantano pestilente cerca de Lerna", "En una cueva oscura del monte Cáucaso", "En un acantilado frente a la ciudad de Tebas", "En las profundidades del laberinto de Creta"], "correcta": 0, "truc": "La hidra era una serpiente acuática gigantesca que sembraba el terror en los pantanos de Lerna."},
+      {"id": 703, "bloc": 7, "tag": "Cap. 7 · Hércules y la hidra de Lerna", "pregunta": "¿Qué ocurría cada vez que Hércules cortaba una de las cabezas de la hidra?", "opcions": ["Le brotaban dos cabezas nuevas en la herida", "La bestia escupía fuego por el cuello cortado", "El monstruo se sumergía bajo el agua para curarse", "De su sangre nacían serpientes venenosas en el barro"], "correcta": 0, "truc": "Cuantas más cabezas cortaba Hércules, más fuerte y peligrosa se volvía la bestia."},
+      {"id": 704, "bloc": 7, "tag": "Cap. 7 · Hércules y la hidra de Lerna", "pregunta": "¿Quién acompañó a Hércules y resultó fundamental para vencer a la hidra?", "opcions": ["Su sobrino Yolao", "Su amigo Teseo", "El centauro Quirón", "El héroe Perseo"], "correcta": 0, "truc": "Yolao condujo el carro de Hércules y preparó antorchas encendidas del bosque cercano."},
+      {"id": 705, "bloc": 7, "tag": "Cap. 7 · Hércules y la hidra de Lerna", "pregunta": "¿Qué hacía Yolao inmediatamente después de que Hércules cortara cada cuello?", "opcions": ["Quemaba la herida con una antorcha para evitar que crecieran", "Cubría el cuello con piedras pesadas para impedir que brotara", "Arrojaba arena caliente del pantano sobre la sangre del monstruo", "Ataba los cuellos cortados con cadenas forjadas por Hefesto"], "correcta": 0, "truc": "El fuego cerraba la herida al instante e impedía que volvieran a brotar cabezas."},
+      {"id": 706, "bloc": 7, "tag": "Cap. 7 · Hércules y la hidra de Lerna", "pregunta": "¿Qué otro animal envió la diosa Hera para molestar a Hércules durante el combate?", "opcions": ["Un cangrejo gigante que le mordió el talón", "Un águila enorme que intentaba apagar las antorchas", "Una serpiente marina que le enredó las piernas", "Un jabalí salvaje que embistió su carro de guerra"], "correcta": 0, "truc": "Hércules aplastó al cangrejo de un pisotón y siguió luchando contra la hidra."},
+      {"id": 707, "bloc": 7, "tag": "Cap. 7 · Hércules y la hidra de Lerna", "pregunta": "¿Qué hizo Hércules con la última cabeza de la hidra, que era inmortal?", "opcions": ["La cortó y la enterró bajo una roca enorme", "La encerró dentro de un cofre de bronce sellado", "La arrojó al fondo del mar para que no regresara", "La llevó hasta el palacio de Euristeo como trofeo"], "correcta": 0, "truc": "Como esa cabeza central no podía morir, Hércules la sepultó bajo una gigantesca piedra."},
+      {"id": 708, "bloc": 7, "tag": "Cap. 7 · Hércules y la hidra de Lerna", "pregunta": "¿Qué hizo Hércules con sus flechas tras derrotar a la hidra?", "opcions": ["Las empapó en la sangre venenosa del monstruo", "Las entregó a Yolao como recuerdo de la victoria", "Las clavó alrededor de la roca para marcar el lugar", "Las purificó en el fuego antes de guardarlas en su carcaj"], "correcta": 0, "truc": "El veneno de la hidra convirtió las flechas de Hércules en un arma infalible."},
+      {"id": 709, "bloc": 7, "tag": "Cap. 7 · Hércules y la hidra de Lerna", "pregunta": "¿Por qué el rey Euristeo no quiso dar por válido este trabajo al principio?", "opcions": ["Porque Hércules había recibido la ayuda de su sobrino Yolao", "Porque Hércules no llevó la cabeza inmortal ante su trono", "Porque la diosa Hera le ordenó anular esa prueba", "Porque Hércules tardó más de un año en regresar a Tirinto"], "correcta": 0, "truc": "Euristeo alegó que no lo había hecho completamente solo y le añadió trabajos extra."},
+      {"id": 710, "bloc": 7, "tag": "Cap. 7 · Hércules y la hidra de Lerna", "pregunta": "¿Qué otro peligro mortal tenía el aliento de la hidra de Lerna?", "opcions": ["Era venenoso y podía matar a quien lo respirara", "Lanzaba llamas capaces de derretir el escudo de bronce", "Desprendía un humo negro que dejaba ciego al rival", "Helaba el agua del pantano dejando atrapado al enemigo"], "correcta": 0, "truc": "Hércules tuvo que cubrirse la boca y la nariz para no inhalar sus vapores venenosos."},
+      // ==================== CAPÍTULO 8 ====================
+      {"id": 801, "bloc": 8, "tag": "Cap. 8 · El rapto de Europa", "pregunta": "¿De qué reino era princesa la joven Europa?", "opcions": ["De Fenicia, hija del rey Agenor", "De Creta, hija del rey Minos", "De Atenas, hija del rey Egeo", "De Tebas, hija del rey Cadmo"], "correcta": 0, "truc": "Europa vivía en las costas de Fenicia y solía pasear recogiendo flores junto al mar con sus amigas."},
+      {"id": 802, "bloc": 8, "tag": "Cap. 8 · El rapto de Europa", "pregunta": "¿Qué forma adoptó Zeus para acercarse a Europa sin que huyera asustada?", "opcions": ["La de un manso y hermoso toro blanco", "La de un cisne de plumas resplandecientes", "La de un caballo alado con crines de oro", "La de un ciervo blanco con cuernos brillantes"], "correcta": 0, "truc": "Era un toro de pelaje blanco resplandeciente, cuernos brillantes como la luna y actitud dócil."},
+      {"id": 803, "bloc": 8, "tag": "Cap. 8 · El rapto de Europa", "pregunta": "¿Qué hizo Europa al ver que el toro blanco se tumbaba mansamente a sus pies?", "opcions": ["Lo acarició, le puso flores y se subió a su lomo", "Lo guió hasta los establos del palacio de su padre", "Llamó a sus doncellas para darle agua de una fuente", "Se sentó en la arena para trenzar una corona de laurel"], "correcta": 0, "truc": "Confiada por su suavidad, Europa se sentó sobre su espalda para jugar."},
+      {"id": 804, "bloc": 8, "tag": "Cap. 8 · El rapto de Europa", "pregunta": "¿Qué ocurrió en cuanto Europa estuvo sentada sobre el lomo del toro?", "opcions": ["El toro corrió hacia el mar y empezó a nadar mar adentro", "El animal desplegó unas alas ocultas y echó a volar", "El toro galopó hacia las montañas dejando atrás la playa", "Las olas subieron hasta la orilla y cubrieron la costa"], "correcta": 0, "truc": "Europa se agarró fuertemente a uno de los cuernos mientras el toro avanzaba sobre las olas."},
+      {"id": 805, "bloc": 8, "tag": "Cap. 8 · El rapto de Europa", "pregunta": "¿A qué isla llevó Zeus nadando a la princesa Europa?", "opcions": ["A la isla de Creta", "A la isla de Icaria", "A la isla de Sicilia", "A la isla de Ítaca"], "correcta": 0, "truc": "Tras cruzar el mar, Zeus desembarcó con Europa en las playas de Creta y recuperó su aspecto divino."},
+      {"id": 806, "bloc": 8, "tag": "Cap. 8 · El rapto de Europa", "pregunta": "¿Qué hijo famoso de Europa y Zeus llegó a ser el poderoso rey de Creta?", "opcions": ["El rey Minos", "El rey Midas", "El rey Euristeo", "El rey Polidectes"], "correcta": 0, "truc": "Minos reinó sobre Creta y construyó allí el famoso laberinto."},
+      {"id": 807, "bloc": 8, "tag": "Cap. 8 · El rapto de Europa", "pregunta": "¿Qué hizo el padre de Europa, el rey Agenor, cuando su hija desapareció?", "opcions": ["Envió a sus hijos a buscarla sin volver hasta hallarla", "Armó una flota de barcos para atacar las costas de Creta", "Acudió al oráculo de Delfos para pedir ayuda a Apolo", "Ofreció la mitad de su reino a quien la trajera de vuelta"], "correcta": 0, "truc": "Buscando a su hermana Europa, Cadmo terminó fundando la ciudad de Tebas en Grecia."},
+      {"id": 808, "bloc": 8, "tag": "Cap. 8 · El rapto de Europa", "pregunta": "¿Qué nombre geográfico actual recuerda la historia de esta princesa?", "opcions": ["El continente de Europa", "El mar de Icaria", "El mar Egeo", "La isla de Rodas"], "correcta": 0, "truc": "Las tierras situadas al norte y oeste del Mediterráneo tomaron el nombre de Europa."},
+      {"id": 809, "bloc": 8, "tag": "Cap. 8 · El rapto de Europa", "pregunta": "¿Qué criaturas acompañaban al toro blanco en el mar según el mito?", "opcions": ["Delfines y seres marinos que calmaban las olas", "Una bandada de gaviotas blancas enviadas por Hera", "Tritones que guiaban el rumbo con antorchas encendidas", "Caballos marinos que tiraban de una carroza dorada"], "correcta": 0, "truc": "Poseidón calmó las aguas para que su hermano Zeus cruzara el mar sin peligro."},
+      {"id": 810, "bloc": 8, "tag": "Cap. 8 · El rapto de Europa", "pregunta": "¿Qué regalos entregó Zeus a Europa en Creta?", "opcions": ["Un autómata de bronce (Talos), un perro y una jabalina", "Un telar de oro, una lira de marfil y un espejo mágico", "Un escudo pulido, unas sandalias aladas y un casco", "Tres manzanas de oro y una corona de hojas de laurel"], "correcta": 0, "truc": "Zeus la convirtió en reina de Creta y le dio guardianes mágicos para la isla."},
+      // ==================== CAPÍTULO 9 ====================
+      {"id": 901, "bloc": 9, "tag": "Cap. 9 · Teseo y el laberinto de Creta", "pregunta": "¿Qué monstruo vivía encerrado en el laberinto de Creta?", "opcions": ["El Minotauro, con cuerpo de hombre y cabeza de toro", "La Esfinge, con cuerpo de león y rostro de mujer", "La hidra de Lerna, con múltiples cabezas venenosas", "Medusa, con serpientes en lugar de cabellos"], "correcta": 0, "truc": "El Minotauro se alimentaba de los jóvenes que Atenas debía enviar como tributo."},
+      {"id": 902, "bloc": 9, "tag": "Cap. 9 · Teseo y el laberinto de Creta", "pregunta": "¿Por qué Atenas estaba obligada a enviar siete chicos y siete chicas a Creta?", "opcions": ["Como tributo impuesto por el rey Minos tras vencerlos", "Como promesa hecha a Poseidón para evitar un diluvio", "Para trabajar como constructores en el palacio de Cnosos", "Como intercambio acordado para mantener la paz en el mar"], "correcta": 0, "truc": "Era un tributo cruel que llenaba de luto a Atenas cada cierto tiempo."},
+      {"id": 903, "bloc": 9, "tag": "Cap. 9 · Teseo y el laberinto de Creta", "pregunta": "¿Quién era Teseo y por qué embarcó rumbo a Creta?", "opcions": ["El hijo del rey Egeo, que fue voluntario para matar al Minotauro", "Un general de Esparta enviado para negociar con el rey Minos", "El hermano menor de Dédalo, que quería ayudarlo a escapar", "Un navegante de Fenicia que buscaba el tesoro del laberinto"], "correcta": 0, "truc": "Teseo quiso compartir la suerte de los jóvenes atenienses y liberar a su ciudad."},
+      {"id": 904, "bloc": 9, "tag": "Cap. 9 · Teseo y el laberinto de Creta", "pregunta": "¿Quién ayudó en secreto a Teseo al enamorarse de él en Creta?", "opcions": ["Ariadna, la hija del rey Minos", "Andrómeda, la princesa de Etiopía", "Europa, la madre del rey Minos", "Pandora, la esposa de Epimeteo"], "correcta": 0, "truc": "Ariadna quiso salvarle la vida y le dio la clave para escapar del laberinto."},
+      {"id": 905, "bloc": 9, "tag": "Cap. 9 · Teseo y el laberinto de Creta", "pregunta": "¿Qué objeto entregó Ariadna a Teseo para que no se perdiera dentro del laberinto?", "opcions": ["Un ovillo de hilo para marcar el camino", "Un plano dibujado en secreto por Dédalo", "Una piedra brillante que señalaba la salida", "Un silbato de plata para llamar a los guardias"], "correcta": 0, "truc": "Teseo ató el cabo en la entrada y fue soltando el hilo por los pasillos para poder deshacer el camino."},
+      {"id": 906, "bloc": 9, "tag": "Cap. 9 · Teseo y el laberinto de Creta", "pregunta": "¿Qué hizo Teseo cuando llegó al centro del laberinto?", "opcions": ["Luchó contra el Minotauro y logró matarlo", "Lo durmió con una música suave antes de huir", "Lo encerró tras una puerta de bronce pesada", "Lo atrajo hacia la entrada para que cayera en una trampa"], "correcta": 0, "truc": "Tras derrotar al Minotauro, siguió el hilo de vuelta hasta la puerta donde esperaba Ariadna."},
+      {"id": 907, "bloc": 9, "tag": "Cap. 9 · Teseo y el laberinto de Creta", "pregunta": "¿Qué señal habían acordado Teseo y su padre Egeo para anunciar si volvía vivo?", "opcions": ["Cambiar las velas negras del barco por velas blancas", "Izar un estandarte dorado en el mástil principal", "Encender tres antorchas en la proa al divisar la costa", "Hacer sonar los tambores de guerra desde alta mar"], "correcta": 0, "truc": "El barco partió con velas negras de duelo y debía regresar con velas blancas de victoria."},
+      {"id": 908, "bloc": 9, "tag": "Cap. 9 · Teseo y el laberinto de Creta", "pregunta": "¿Qué trágico descuido cometió Teseo al acercarse a las costas de Atenas?", "opcions": ["Olvidó cambiar las velas negras por las blancas", "Perdió el ovillo de Ariadna durante una tormenta", "Desembarcó en un puerto equivocado lejos de la ciudad", "Dejó escapar a los soldados cretenses que llevaba presos"], "correcta": 0, "truc": "Con la emoción del regreso, nadie recordó izar las velas blancas."},
+      {"id": 909, "bloc": 9, "tag": "Cap. 9 · Teseo y el laberinto de Creta", "pregunta": "¿Qué hizo el rey Egeo al divisar las velas negras desde el acantilado?", "opcions": ["Creyó que Teseo había muerto y se arrojó al mar", "Ordenó cerrar todas las puertas de Atenas por miedo", "Preparó una flota para vengar la muerte de su hijo", "Abandonó el trono y se retiró a un templo de Apolo"], "correcta": 0, "truc": "Por ese suceso, aquel mar recibió para siempre el nombre de mar Egeo."},
+      {"id": 910, "bloc": 9, "tag": "Cap. 9 · Teseo y el laberinto de Creta", "pregunta": "¿Qué expresión actual proviene de la ayuda de Ariadna a Teseo?", "opcions": ["«El hilo de Ariadna» (la guía para resolver un problema)", "«La caja de Pandora» (el origen de todos los males)", "«El toque de Midas» (convertir todo en riqueza)", "«Un caballo de Troya» (un engaño oculto en un regalo)"], "correcta": 0, "truc": "«Seguir el hilo de Ariadna» significa encontrar la clave para salir de un lío o laberinto."},
+      // ==================== CAPÍTULO 10 ====================
+      {"id": 1001, "bloc": 10, "tag": "Cap. 10 · El vuelo de Ícaro", "pregunta": "¿Quién era Dédalo en el reino de Creta?", "opcions": ["Un genial arquitecto e inventor, creador del laberinto", "El capitán de la guardia del palacio del rey Minos", "El sacerdote encargado de los templos de Poseidón", "Un maestro escultor llegado desde la ciudad de Tebas"], "correcta": 0, "truc": "Dédalo había diseñado el laberinto por encargo del rey Minos."},
+      {"id": 1002, "bloc": 10, "tag": "Cap. 10 · El vuelo de Ícaro", "pregunta": "¿Por qué encerró el rey Minos a Dédalo y a su hijo Ícaro en Creta?", "opcions": ["Para que nadie conociera el secreto para salir del laberinto", "Porque Dédalo se negó a construir otro palacio más grande", "Porque Ícaro había ayudado a escapar a los jóvenes atenienses", "Para obligarlos a fabricar armas de bronce para su ejército"], "correcta": 0, "truc": "Minos vigilaba todos los puertos y barcos para que Dédalo no escapara de la isla."},
+      {"id": 1003, "bloc": 10, "tag": "Cap. 10 · El vuelo de Ícaro", "pregunta": "¿Qué vía de escape ideó Dédalo al ver que el mar y la tierra estaban vigilados?", "opcions": ["Escapar por el aire fabricando alas como los pájaros", "Construir un barco sumergible para cruzar bajo las olas", "Excavar un túnel secreto desde la torre hasta la playa", "Disfrazarse de mercaderes fenicios para subir a un navío"], "correcta": 0, "truc": "Dédalo pensó: «Minos domina la tierra y el mar, pero no es dueño del cielo»."},
+      {"id": 1004, "bloc": 10, "tag": "Cap. 10 · El vuelo de Ícaro", "pregunta": "¿Con qué materiales construyó Dédalo los dos pares de alas?", "opcions": ["Con plumas de aves unidas con hilo y cera de abejas", "Con cañas ligeras cubiertas de tela de lino y resina", "Con hojas de palmera trenzadas y tiras de cuero fino", "Con láminas de bronce muy delgadas y cuerdas de cáñamo"], "correcta": 0, "truc": "Ordenó las plumas de menor a mayor y las pegó con cera dándoles curvatura de ala."},
+      {"id": 1005, "bloc": 10, "tag": "Cap. 10 · El vuelo de Ícaro", "pregunta": "¿Qué dos peligros advirtió Dédalo a Ícaro antes de emprender el vuelo?", "opcions": ["No volar muy bajo por el mar ni muy alto cerca del sol", "No mirar hacia atrás ni separarse nunca de las nubes", "No volar de noche ni detenerse en ninguna isla cercana", "No mover los brazos muy rápido ni cruzar sobre los barcos"], "correcta": 0, "truc": "Le pidió mantenerse siempre a media altura, siguiendo su estela."},
+      {"id": 1006, "bloc": 10, "tag": "Cap. 10 · El vuelo de Ícaro", "pregunta": "¿Por qué desobedeció Ícaro los consejos de su padre?", "opcions": ["Porque se entusiasmó volando y quiso subir hacia el sol", "Porque una ráfaga de viento lo empujó hacia las nubes", "Porque intentó alcanzar a un águila que cruzaba el cielo", "Porque quería ver desde arriba las murallas de Atenas"], "correcta": 0, "truc": "La emoción y la imprudencia hicieron que olvidara las advertencias de Dédalo."},
+      {"id": 1007, "bloc": 10, "tag": "Cap. 10 · El vuelo de Ícaro", "pregunta": "¿Qué le ocurrió a Ícaro cuando se acercó demasiado al sol?", "opcions": ["El calor derritió la cera, se soltaron las plumas y cayó", "El resplandor lo deslumbró y chocó contra un acantilado", "Las plumas se incendiaron y tuvo que lanzarse al agua", "El viento del cielo rompió el hilo que sujetaba las alas"], "correcta": 0, "truc": "Agitó los brazos desnudos sin poder sostenerse en el aire y se precipitó al agua."},
+      {"id": 1008, "bloc": 10, "tag": "Cap. 10 · El vuelo de Ícaro", "pregunta": "¿Cómo se llamó desde entonces la zona del mar donde cayó el joven?", "opcions": ["Mar de Icaria (y la isla cercana, Icaria)", "Mar Egeo (en recuerdo del padre de Teseo)", "Mar de Creta (junto al palacio de Minos)", "Mar Jónico (cerca de las costas de Sicilia)"], "correcta": 0, "truc": "Dédalo recuperó el cuerpo de su hijo en una isla cercana a la que llamó Icaria."},
+      {"id": 1009, "bloc": 10, "tag": "Cap. 10 · El vuelo de Ícaro", "pregunta": "¿Qué hizo Dédalo tras enterrar a su hijo Ícaro?", "opcions": ["Llegó a Sicilia y colgó sus alas en un templo de Apolo", "Regresó a Atenas para construir un monumento a su hijo", "Volvió a Creta para enfrentarse al rey Minos en persona", "Se quedó viviendo solo en la isla de Icaria hasta su muerte"], "correcta": 0, "truc": "Dédalo logró escapar de Minos, pero pagó un precio dolorosísimo por la imprudencia de su hijo."},
+      {"id": 1010, "bloc": 10, "tag": "Cap. 10 · El vuelo de Ícaro", "pregunta": "¿Qué enseñanza transmite este mito?", "opcions": ["El peligro de la imprudencia y de ignorar los consejos sabios", "La importancia de no viajar nunca lejos de la propia tierra", "El riesgo de intentar imitar las habilidades de los dioses", "La necesidad de construir herramientas cada vez más ligeras"], "correcta": 0, "truc": "«Volar demasiado cerca del sol» simboliza arriesgarse sin medida."},
+      // ==================== CAPÍTULO 11 ====================
+      {"id": 1101, "bloc": 11, "tag": "Cap. 11 · Edipo y el enigma de la Esfinge", "pregunta": "¿Qué aspecto monstruoso tenía la Esfinge que vigilaba la entrada de Tebas?", "opcions": ["Rostro de mujer, cuerpo de león y alas de ave", "Cabeza de toro, cuerpo de hombre y pezuñas de bronce", "Cuerpo de serpiente gigante con siete cabezas venenosas", "Rostro de anciana con serpientes en lugar de cabellos"], "correcta": 0, "truc": "Estaba posada sobre un peñasco junto al camino de Tebas."},
+      {"id": 1102, "bloc": 11, "tag": "Cap. 11 · Edipo y el enigma de la Esfinge", "pregunta": "¿Qué hacía la Esfinge con todos los viajeros que no sabían responder a su acertijo?", "opcions": ["Los estrangulaba y los devoraba al instante", "Los convertía en estatuas de piedra con su mirada", "Los encerraba en una cueva oscura bajo el peñasco", "Los expulsaba del camino impidiendo el comercio en Tebas"], "correcta": 0, "truc": "Nadie conseguía entrar ni salir de Tebas sin enfrentarse a su prueba mortal."},
+      {"id": 1103, "bloc": 11, "tag": "Cap. 11 · Edipo y el enigma de la Esfinge", "pregunta": "¿Cuál era el enigma exacto que la Esfinge planteó a Edipo?", "opcions": ["«¿Qué animal anda a cuatro patas de mañana, a dos al mediodía y a tres de noche?»", "«¿Qué criatura tiene una sola voz pero cambia de forma cada estación?»", "«¿Qué cosa corre sin tener pies y murmura sin tener boca ni lengua?»", "«¿Cuál es el ser que nace con alas, camina en verano y duerme en invierno?»"], "correcta": 0, "truc": "Un acertijo sobre las tres etapas del día como metáfora de la vida."},
+      {"id": 1104, "bloc": 11, "tag": "Cap. 11 · Edipo y el enigma de la Esfinge", "pregunta": "¿Qué respondió Edipo ante el enigma de la Esfinge?", "opcions": ["«El hombre (el ser humano)»", "«El centauro de las montañas»", "«El tiempo que todo lo cambia»", "«El sol en su viaje por el cielo»"], "correcta": 0, "truc": "Edipo resolvió al instante lo que ningún sabio de Tebas había logrado descifrar."},
+      {"id": 1105, "bloc": 11, "tag": "Cap. 11 · Edipo y el enigma de la Esfinge", "pregunta": "¿Por qué el ser humano camina «a tres patas por la noche» según Edipo?", "opcions": ["Porque en la vejez necesita apoyarse en un bastón", "Porque al caer la tarde lleva una antorcha en la mano", "Porque en el descanso nocturno apoya la cabeza en un brazo", "Porque al caminar a oscuras tantea el suelo con una vara"], "correcta": 0, "truc": "Gatea a cuatro patas de bebé (mañana), anda erguido sobre dos pies de adulto (mediodía) y usa bastón de anciano (noche)."},
+      {"id": 1106, "bloc": 11, "tag": "Cap. 11 · Edipo y el enigma de la Esfinge", "pregunta": "¿Cómo reaccionó la Esfinge al ver que Edipo había acertado?", "opcions": ["Llena de rabia, se lanzó desde lo alto del acantilado", "Alzó el vuelo hacia las montañas y nunca volvió a Tebas", "Se convirtió en piedra frente a las puertas de la ciudad", "Le entregó una corona de oro antes de desaparecer en el aire"], "correcta": 0, "truc": "Estaba escrito que si alguien resolvía su enigma, su poder terminaría."},
+      {"id": 1107, "bloc": 11, "tag": "Cap. 11 · Edipo y el enigma de la Esfinge", "pregunta": "¿Cómo recibieron los habitantes de Tebas a Edipo tras librarlos del monstruo?", "opcions": ["Con inmensa alegría, proclamándolo nuevo rey de Tebas", "Con grandes fiestas, nombrándolo jefe de todos sus ejércitos", "Con admiración, levantando una estatua suya junto al templo", "Con gratitud, ofreciéndole un barco lleno de oro y tesoros"], "correcta": 0, "truc": "El trono de Tebas había quedado vacante y lo ofrecieron a quien venciera a la Esfinge."},
+      {"id": 1108, "bloc": 11, "tag": "Cap. 11 · Edipo y el enigma de la Esfinge", "pregunta": "¿Qué significa el nombre «Edipo»?", "opcions": ["«Pies hinchados»", "«Mente despierta»", "«Manos rápidas»", "«Mirada aguda»"], "correcta": 0, "truc": "De niño había sido abandonado con los pies atados y fue recogido y criado por los reyes de Corinto."},
+      {"id": 1109, "bloc": 11, "tag": "Cap. 11 · Edipo y el enigma de la Esfinge", "pregunta": "¿Con qué arma venció Edipo a la Esfinge?", "opcions": ["Con ninguna arma: la venció únicamente con su inteligencia", "Con una espada de bronce que le entregó el oráculo de Delfos", "Con un escudo pulido para no mirar los ojos del monstruo", "Con una lanza dorada que atravesó sus alas en pleno vuelo"], "correcta": 0, "truc": "A diferencia de Hércules o Teseo, el triunfo de Edipo fue puramente intelectual."},
+      {"id": 1110, "bloc": 11, "tag": "Cap. 11 · Edipo y el enigma de la Esfinge", "pregunta": "¿De qué ciudad venía Edipo antes de llegar a Tebas?", "opcions": ["De Corinto, tras consultar el oráculo de Delfos", "De Atenas, después de navegar desde la isla de Creta", "De Esparta, huyendo de una guerra entre ciudades vecinas", "De Tirinto, tras acompañar a Hércules en sus viajes"], "correcta": 0, "truc": "Edipo viajaba desde Delfos hacia Tebas cuando se topó con la Esfinge."},
+      // ==================== CAPÍTULO 12 ====================
+      {"id": 1201, "bloc": 12, "tag": "Cap. 12 · El médico Asclepio", "pregunta": "¿De qué dios del Olimpo era hijo el famoso médico Asclepio?", "opcions": ["De Apolo, dios de la luz y la curación", "De Hermes, mensajero de los dioses", "De Hefesto, señor de la fragua y el fuego", "De Dioniso, dios de la vid y la naturaleza"], "correcta": 0, "truc": "Apolo, que también era dios de la curación, confió la educación de su hijo Asclepio a un sabio maestro."},
+      {"id": 1202, "bloc": 12, "tag": "Cap. 12 · El médico Asclepio", "pregunta": "¿Quién enseñó a Asclepio los secretos de las plantas medicinales y la cirugía?", "opcions": ["El sabio centauro Quirón en el monte Pelión", "El inventor Dédalo en los talleres de Creta", "El titán Prometeo antes de ser encadenado", "El músico Orfeo con sus cantos curativos"], "correcta": 0, "truc": "El centauro Quirón vivía en el monte Pelión y educó a muchos grandes héroes griegos."},
+      {"id": 1203, "bloc": 12, "tag": "Cap. 12 · El médico Asclepio", "pregunta": "¿Qué prodigio llegó a conseguir Asclepio gracias a sus conocimientos médicos?", "opcions": ["Llegó a devolver la vida a los muertos", "Logró que los ancianos volvieran a ser jóvenes", "Consiguió curar cualquier herida con solo tocarla", "Fabricó un elixir que hacía invulnerables a los soldados"], "correcta": 0, "truc": "Atenea le había entregado sangre de Medusa con la que podía sanar o resucitar."},
+      {"id": 1204, "bloc": 12, "tag": "Cap. 12 · El médico Asclepio", "pregunta": "¿Qué dios se enfadó muchísimo al ver que ya nadie moría y su reino se quedaba vacío?", "opcions": ["Hades, el señor del inframundo", "Poseidón, el dios de los océanos", "Ares, el dios de la guerra", "Crono, el antiguo señor del tiempo"], "correcta": 0, "truc": "Hades fue a quejarse ante Zeus porque Asclepio estaba alterando las leyes de la vida y la muerte."},
+      {"id": 1205, "bloc": 12, "tag": "Cap. 12 · El médico Asclepio", "pregunta": "¿Cómo actuó Zeus para impedir que los humanos se volvieran inmortales gracias a Asclepio?", "opcions": ["Fulminó a Asclepio con un rayo", "Lo desterró a una isla desierta sin plantas", "Le quitó la memoria para que olvidara sus remedios", "Lo encerró en el inframundo junto a Hades"], "correcta": 0, "truc": "Zeus consideró que ningún mortal podía romper la frontera entre la vida y la muerte."},
+      {"id": 1206, "bloc": 12, "tag": "Cap. 12 · El médico Asclepio", "pregunta": "¿Qué hizo Zeus después para honrar la memoria de Asclepio y calmar a Apolo?", "opcions": ["Lo convirtió en dios de la medicina y lo puso en las estrellas", "Le levantó un palacio de mármol blanco en el monte Olimpo", "Permitió que resucitara a un mortal cada cien años", "Consagró todos los bosques de Grecia a su nombre"], "correcta": 0, "truc": "Los griegos levantaron grandes templos-hospitales (como el de Epidauro) en honor a Asclepio."},
+      {"id": 1207, "bloc": 12, "tag": "Cap. 12 · El médico Asclepio", "pregunta": "¿Qué objeto es el símbolo universal de la medicina asociado a Asclepio?", "opcions": ["La vara o bastón con una serpiente enrollada", "Una copa de oro con una rama de laurel", "Un caduceo alado con dos serpientes cruzadas", "Un mortero de piedra con hojas medicinales"], "correcta": 0, "truc": "La serpiente simbolizaba la renovación y la salud al mudar su piel cada año."},
+      {"id": 1208, "bloc": 12, "tag": "Cap. 12 · El médico Asclepio", "pregunta": "¿Cómo se vengó Apolo en un primer momento por la muerte de su hijo Asclepio?", "opcions": ["Mató con sus flechas a los cíclopes que forjaron el rayo", "Se negó a conducir el carro del Sol durante nueve días", "Disparó flechas de plomo contra los dioses del Olimpo", "Destruyó los templos de Zeus en la ciudad de Tebas"], "correcta": 0, "truc": "Por este acto de rebeldía, Zeus castigó temporalmente a Apolo a servir como pastor de un mortal."},
+      {"id": 1209, "bloc": 12, "tag": "Cap. 12 · El médico Asclepio", "pregunta": "¿Cómo curaban los sacerdotes en los santuarios dedicados a Asclepio?", "opcions": ["Con baños, descanso, hierbas y sueños curativos", "Con pócimas preparadas con sangre de dragón", "Con cantos sagrados alrededor de una hoguera", "Con carreras y ejercicios físicos al amanecer"], "correcta": 0, "truc": "Los enfermos dormían en los pórticos del templo esperando que Asclepio les revelara el remedio en sueños."},
+      {"id": 1210, "bloc": 12, "tag": "Cap. 12 · El médico Asclepio", "pregunta": "¿Qué enseñanza plantea el mito de Asclepio?", "opcions": ["Que la medicina alivia el dolor, pero los humanos son mortales", "Que ningún sabio debe compartir sus secretos con los demás", "Que las plantas medicinales solo funcionan con permiso divino", "Que los dioses siempre castigan a quienes ayudan a los débiles"], "correcta": 0, "truc": "El mito refleja tanto el respeto por los médicos como el límite natural de la mortalidad humana."},
+      // ==================== CAPÍTULO 13 ====================
+      {"id": 1301, "bloc": 13, "tag": "Cap. 13 · La cazadora Atalanta", "pregunta": "¿Por qué fue abandonada Atalanta en el bosque nada más nacer?", "opcions": ["Porque su padre deseaba un hijo varón y rechazó a la niña", "Porque un oráculo predijo que destruiría el reino de su padre", "Porque su madre murió al dar a luz y nadie pudo cuidarla", "Porque el rey temía que una guerra arrasara su palacio"], "correcta": 0, "truc": "Su padre la dejó en un monte esperando que muriera, pero la naturaleza la protegió."},
+      {"id": 1302, "bloc": 13, "tag": "Cap. 13 · La cazadora Atalanta", "pregunta": "¿Qué animal salvaje encontró a la pequeña Atalanta y la amamantó como a una cría?", "opcions": ["Una osa de las montañas", "Una loba de los bosques", "Una cierva de cuernos dorados", "Una leona del monte Pelión"], "correcta": 0, "truc": "La osa la cuidó hasta que unos cazadores la encontraron y la criaron en las montañas."},
+      {"id": 1303, "bloc": 13, "tag": "Cap. 13 · La cazadora Atalanta", "pregunta": "¿En qué destacó Atalanta al crecer en los bosques?", "opcions": ["Era una cazadora infalible y la corredora más rápida", "Era la mejor tejedora de tapices y telas de toda Grecia", "Era capaz de amansar cualquier fiera con el sonido de su lira", "Era una navegante experta que guiaba barcos sin brújula"], "correcta": 0, "truc": "Nadie podía igualar su velocidad ni su puntería con el arco."},
+      {"id": 1304, "bloc": 13, "tag": "Cap. 13 · La cazadora Atalanta", "pregunta": "¿Qué condición puso Atalanta cuando su padre quiso obligarla a casarse?", "opcions": ["Solo se casaría con quien lograra ganarle una carrera a pie", "Solo aceptaría al pretendiente que cazara un león sin armas", "Solo se casaría con quien acertara tres enigmas difíciles", "Solo elegiría a quien pudiera alcanzar su flecha en el aire"], "correcta": 0, "truc": "Confiada en su velocidad, sabía que ningún pretendiente podría adelantarla."},
+      {"id": 1305, "bloc": 13, "tag": "Cap. 13 · La cazadora Atalanta", "pregunta": "¿Qué joven se enamoró de Atalanta y aceptó el reto de competir contra ella?", "opcions": ["Hipómenes (también llamado Melanión)", "Orfeo (el famoso músico de Tracia)", "Perseo (el vencedor de la gorgona Medusa)", "Teseo (el joven héroe de la ciudad de Atenas)"], "correcta": 0, "truc": "Hipómenes sabía que no podía correr más rápido que ella, así que pidió ayuda divina."},
+      {"id": 1306, "bloc": 13, "tag": "Cap. 13 · La cazadora Atalanta", "pregunta": "¿Qué diosa ayudó a Hipómenes y qué tres objetos mágicos le entregó?", "opcions": ["Afrodita, que le entregó tres manzanas de oro", "Atenea, que le entregó tres plumas de águila veloz", "Artemisa, que le entregó tres flechas de plata pura", "Hera, que le entregó tres piedras brillantes del Olimpo"], "correcta": 0, "truc": "Afrodita le entregó tres manzanas doradas irresistibles de su jardín sagrado."},
+      {"id": 1307, "bloc": 13, "tag": "Cap. 13 · La cazadora Atalanta", "pregunta": "¿Cómo utilizó Hipómenes las tres manzanas de oro durante la carrera?", "opcions": ["Las dejó caer una a una para que ella parara a recogerlas", "Las hizo rodar por la pista para que Atalanta tropezara", "Las lanzó hacia el público para distraer a los jueces", "Las escondió junto a la meta para ganar ventaja al final"], "correcta": 0, "truc": "Deslumbrada por la belleza de cada manzana de oro, Atalanta frenaba unos segundos para recogerla."},
+      {"id": 1308, "bloc": 13, "tag": "Cap. 13 · La cazadora Atalanta", "pregunta": "¿Quién cruzó primero la línea de meta tras arrojar la tercera manzana?", "opcions": ["Hipómenes, ganando así la carrera y la mano de Atalanta", "Atalanta, que logró alcanzarlo en el último paso", "Ambos a la vez, por lo que tuvieron que repetir la prueba", "Ninguno, pues Atalanta se detuvo a contemplar el regalo"], "correcta": 0, "truc": "Al tirar la tercera manzana un poco desviada, Hipómenes aprovechó esos instantes para llegar antes a la meta."},
+      {"id": 1309, "bloc": 13, "tag": "Cap. 13 · La cazadora Atalanta", "pregunta": "¿En qué famosa cacería participó también Atalanta siendo la primera en herir a la fiera?", "opcions": ["En la cacería del jabalí de Calidón", "En la persecución de la cierva de Cerinia", "En la captura del toro blanco de Creta", "En la batida contra el león de Nemea"], "correcta": 0, "truc": "Atalanta demostró su valentía entre los mejores héroes de Grecia."},
+      {"id": 1310, "bloc": 13, "tag": "Cap. 13 · La cazadora Atalanta", "pregunta": "¿Qué muestra el desenlace de la carrera de Atalanta?", "opcions": ["Que el ingenio y la estrategia pueden vencer a la velocidad", "Que ningún mortal puede superar los dones de la naturaleza", "Que la fuerza física es más importante que la astucia", "Que las promesas hechas ante los dioses siempre se cumplen"], "correcta": 0, "truc": "Hipómenes venció gracias a su astucia y a la ayuda de Afrodita."},
+      // ==================== CAPÍTULO 14 ====================
+      {"id": 1401, "bloc": 14, "tag": "Cap. 14 · El desafío de Aracne", "pregunta": "¿Por qué habilidad era famosa la joven Aracne en toda Lidia?", "opcions": ["Por tejer y bordar tapices extraordinarios", "Por tocar la lira y componer cantos sagrados", "Por correr más rápido que los ciervos del bosque", "Por moldear figuras de barro que parecían vivas"], "correcta": 0, "truc": "Hasta las ninfas acudían a ver cómo movía los hilos en su telar."},
+      {"id": 1402, "bloc": 14, "tag": "Cap. 14 · El desafío de Aracne", "pregunta": "¿Qué error de orgullo cometió Aracne cuando le decían que su talento venía de Atenea?", "opcions": ["Negó deberle nada y retó a Atenea a competir en el telar", "Abandonó su taller para construir un templo en su propio honor", "Destruyó los tapices sagrados que había en el santuario", "Afirmó que ella misma había enseñado a tejer a las diosas"], "correcta": 0, "truc": "Aracne proclamó con soberbia que ni siquiera Atenea podría superarla."},
+      {"id": 1403, "bloc": 14, "tag": "Cap. 14 · El desafío de Aracne", "pregunta": "¿Cómo se presentó Atenea al principio ante Aracne para darle una oportunidad?", "opcions": ["Disfrazada de anciana que le aconsejaba ser humilde", "Vestida como una joven aprendiz que pedía lecciones", "En sueños, advirtiendo del castigo que sufren los soberbios", "Como una viajera que traía hilos de oro desde Atenas"], "correcta": 0, "truc": "La anciana le advirtió que buscara fama entre los mortales sin compararse con los dioses, pero Aracne la despreció."},
+      {"id": 1404, "bloc": 14, "tag": "Cap. 14 · El desafío de Aracne", "pregunta": "¿Qué escenas bordó Atenea en su tapiz durante el concurso?", "opcions": ["La gloria de los dioses y castigos a mortales orgullosos", "Las doce hazañas de Hércules contra los monstruos", "La creación del fuego y el reparto del mundo en el Olimpo", "Las batallas de los héroes griegos frente a Troya"], "correcta": 0, "truc": "El tapiz de Atenea era majestuoso y recordaba el respeto debido a los inmortales."},
+      {"id": 1405, "bloc": 14, "tag": "Cap. 14 · El desafío de Aracne", "pregunta": "¿Qué bordó Aracne en su tapiz que enfureció tanto a Atenea?", "opcions": ["Engaños de los dioses a los mortales, con técnica perfecta", "Una escena en la que Zeus era derrotado por los titanes", "El retrato de Atenea perdiendo el duelo frente a una mortal", "Los secretos del laberinto de Creta y el rapto de Helena"], "correcta": 0, "truc": "La obra de Aracne no tenía ni un solo defecto técnico, pero resultaba irreverente hacia los dioses."},
+      {"id": 1406, "bloc": 14, "tag": "Cap. 14 · El desafío de Aracne", "pregunta": "¿Qué hizo Atenea al contemplar el tapiz de Aracne?", "opcions": ["Rasgó el tapiz en pedazos y la golpeó con la lanzadera", "Prendió fuego al telar con un rayo pedido a su padre Zeus", "Cubrió el tapiz con un velo negro para que nadie lo viera", "Ordenó a las ninfas deshacer cada hilo de la obra"], "correcta": 0, "truc": "Atenea no soportó tanto la perfección de la obra como la burla hacia los dioses."},
+      {"id": 1407, "bloc": 14, "tag": "Cap. 14 · El desafío de Aracne", "pregunta": "¿En qué animal transformó Atenea a Aracne?", "opcions": ["En una araña condenada a tejer sin descanso", "En un gusano de seda encerrado en su capullo", "En una golondrina que construye nidos de barro", "En una hormiga obligada a trabajar bajo tierra"], "correcta": 0, "truc": "Su cuerpo se encogió, perdió el cabello y le salieron ocho patas para tejer telas de araña para siempre."},
+      {"id": 1408, "bloc": 14, "tag": "Cap. 14 · El desafío de Aracne", "pregunta": "¿Qué palabra científica actual sobre animales viene del nombre de Aracne?", "opcions": ["Arácnidos", "Artrópodos", "Anélidos", "Crustáceos"], "correcta": 0, "truc": "En griego, «arákhne» significa literalmente araña."},
+      {"id": 1409, "bloc": 14, "tag": "Cap. 14 · El desafío de Aracne", "pregunta": "¿Cuál era el defecto principal de Aracne que provocó su castigo?", "opcions": ["La soberbia al creerse superior a los dioses", "La codicia por acumular riquezas con sus telas", "La envidia hacia las demás tejedoras de Lidia", "La desobediencia al abrir un objeto prohibido"], "correcta": 0, "truc": "Para los antiguos griegos, la «hybris» (orgullo desmedido) siempre atraía el castigo divino."},
+      {"id": 1410, "bloc": 14, "tag": "Cap. 14 · El desafío de Aracne", "pregunta": "¿Qué conserva Aracne en su nueva forma de araña?", "opcions": ["Su extraordinaria habilidad para tejer hilos finos", "La capacidad de hablar con los viajeros del bosque", "El recuerdo de los cantos que escuchaba en Lidia", "El tamaño de su antigua rueca de madera dorada"], "correcta": 0, "truc": "Atenea le permitió seguir tejiendo eternamente, pero suspendida en el aire como una araña."},
+      // ==================== CAPÍTULO 15 ====================
+      {"id": 1501, "bloc": 15, "tag": "Cap. 15 · El oro de Midas", "pregunta": "¿De qué región era rey el riquísimo Midas?", "opcions": ["De Frigia", "De Lidia", "De Fenicia", "De Corinto"], "correcta": 0, "truc": "Midas vivía rodeado de lujos en su palacio de Frigia, pero nunca tenía suficiente oro."},
+      {"id": 1502, "bloc": 15, "tag": "Cap. 15 · El oro de Midas", "pregunta": "¿Por qué quiso recompensar el dios Dioniso al rey Midas?", "opcions": ["Porque Midas acogió y cuidó a Sileno, maestro de Dioniso", "Porque Midas plantó los mejores viñedos de toda Grecia", "Porque Midas levantó un templo de mármol en su honor", "Porque Midas liberó a unos navegantes capturados en el mar"], "correcta": 0, "truc": "Agradecido por su hospitalidad con Sileno, Dioniso le ofreció concederle cualquier deseo."},
+      {"id": 1503, "bloc": 15, "tag": "Cap. 15 · El oro de Midas", "pregunta": "¿Qué deseo pidió Midas sin pensarlo dos veces?", "opcions": ["Que todo lo que tocara se convirtiera en oro puro", "Que los ríos de su reino arrastraran pepitas de oro", "Que sus cofres se llenaran de monedas cada amanecer", "Que nadie pudiera robar jamás los tesoros de su palacio"], "correcta": 0, "truc": "Dioniso lamentó que eligiera algo tan peligroso, pero cumplió su palabra."},
+      {"id": 1504, "bloc": 15, "tag": "Cap. 15 · El oro de Midas", "pregunta": "¿Qué hizo Midas lleno de alegría nada más recibir el don?", "opcions": ["Fue tocando ramas, piedras y columnas volviéndolas oro", "Corrió a la sala del tesoro para tocar sus cofres vacíos", "Llamó a todos los nobles del reino para mostrar su poder", "Salió a los campos de trigo para dorar todas las cosechas"], "correcta": 0, "truc": "Al principio creyó que era el hombre más afortunado del mundo."},
+      {"id": 1505, "bloc": 15, "tag": "Cap. 15 · El oro de Midas", "pregunta": "¿En qué momento empezó Midas a darse cuenta de que su deseo era una trampa?", "opcions": ["Al comer y ver que el pan y el vino se volvían oro macizo", "Al intentar ponerse su corona y notar que pesaba demasiado", "Al tocar las puertas de su dormitorio y quedar encerrado", "Al acariciar a su caballo favorito y verlo quedar inmóvil"], "correcta": 0, "truc": "No podía tragar ni un bocado ni beber una gota de agua sin atragantarse con metal."},
+      {"id": 1506, "bloc": 15, "tag": "Cap. 15 · El oro de Midas", "pregunta": "¿Cuál fue el golpe más doloroso que sufrió Midas por culpa de su poder?", "opcions": ["Al abrazar a su hija, la convirtió en estatua de oro", "Al estrechar la mano de su consejero más fiel y querido", "Al tocar las fuentes del jardín y secar el agua del reino", "Al rozar los árboles del bosque y dejar sin sombra el valle"], "correcta": 0, "truc": "Al ver a su hija inmóvil y dorada, Midas comprendió lo absurda que había sido su codicia."},
+      {"id": 1507, "bloc": 15, "tag": "Cap. 15 · El oro de Midas", "pregunta": "¿Qué le pidió Midas suplicando entre lágrimas a Dioniso?", "opcions": ["Que le quitara ese don y devolviera la vida a su hija", "Que trasladara el poder de sus manos a un cetro real", "Que permitiera que al menos los alimentos no cambiaran", "Que enviara a Asclepio para curar a su hija convertida"], "correcta": 0, "truc": "Midas detestó en ese instante la riqueza que tanto había deseado."},
+      {"id": 1508, "bloc": 15, "tag": "Cap. 15 · El oro de Midas", "pregunta": "¿Qué le ordenó hacer Dioniso para librarse del hechizo?", "opcions": ["Ir al nacimiento del río Pactolo y sumergirse en él", "Lavar sus manos en las aguas sagradas del río Peneo", "Arrojar todo el oro de su palacio al fondo del mar Egeo", "Subir al monte Parnaso y pedir perdón en el templo"], "correcta": 0, "truc": "Al bañarse en el manantial del río Pactolo, el poder dorado pasó de su cuerpo a las aguas."},
+      {"id": 1509, "bloc": 15, "tag": "Cap. 15 · El oro de Midas", "pregunta": "¿Qué ocurrió con el río Pactolo y con la hija de Midas después del baño?", "opcions": ["Las arenas tuvieron oro y el agua devolvió la vida a su hija", "El río se volvió dorado y su hija despertó al amanecer", "Las aguas se tiñeron de plata y el palacio volvió a la normalidad", "El manantial se secó tras deshacer el encantamiento real"], "correcta": 0, "truc": "Por eso decía la leyenda que el río Pactolo arrastraba arenas auríferas."},
+      {"id": 1510, "bloc": 15, "tag": "Cap. 15 · El oro de Midas", "pregunta": "¿Qué moraleja transmite la historia del rey Midas?", "opcions": ["Que la codicia impide disfrutar de la vida y el cariño", "Que los reyes nunca deben aceptar regalos de los dioses", "Que el oro solo trae desgracias a quienes lo buscan", "Que la hospitalidad siempre recibe una recompensa justa"], "correcta": 0, "truc": "El amor y la vida valen infinitamente más que toda la riqueza material."},
+      // ==================== CAPÍTULO 16 ====================
+      {"id": 1601, "bloc": 16, "tag": "Cap. 16 · Perseo y la cabeza de Medusa", "pregunta": "¿Por qué aceptó Perseo la misión de traer la cabeza de Medusa?", "opcions": ["Para librar a su madre Dánae del malvado rey Polidectes", "Para demostrar a Zeus que era digno de subir al Olimpo", "Para cumplir uno de los trabajos impuestos por Euristeo", "Para salvar la ciudad de Atenas de una terrible plaga"], "correcta": 0, "truc": "Polidectes le puso ese reto imposible convencido de que Perseo moriría."},
+      {"id": 1602, "bloc": 16, "tag": "Cap. 16 · Perseo y la cabeza de Medusa", "pregunta": "¿Qué aspecto aterrador tenía Medusa?", "opcions": ["Serpientes por cabellos y mirada que petrificaba", "Cuerpo de león, alas de águila y aliento de fuego", "Siete cabezas de serpiente que volvían a crecer", "Ojos brillantes que dejaban ciego a quien los miraba"], "correcta": 0, "truc": "Era la única mortal de las tres hermanas gorgonas."},
+      {"id": 1603, "bloc": 16, "tag": "Cap. 16 · Perseo y la cabeza de Medusa", "pregunta": "¿Qué dos dioses ayudaron a Perseo proporcionándole objetos mágicos?", "opcions": ["Atenea y Hermes", "Apolo y Artemisa", "Hefesto y Poseidón", "Zeus y Afrodita"], "correcta": 0, "truc": "Atenea y Hermes lo guiaron hasta las ninfas para conseguir el equipo mágico."},
+      {"id": 1604, "bloc": 16, "tag": "Cap. 16 · Perseo y la cabeza de Medusa", "pregunta": "¿Qué objetos mágicos reunió Perseo para enfrentarse a Medusa?", "opcions": ["Escudo espejo, hoz, sandalias aladas, casco invisible y zurrón", "Arco de oro, flechas envenenadas, lira y corona de laurel", "Tridente de bronce, capa de niebla, lanza y ovillo de hilo", "Alas de cera, espada de fuego, antorcha y escudo de hierro"], "correcta": 0, "truc": "Cada objeto cumplía una función exacta: volar, no mirarla directamente, cortarle la cabeza, guardarla y huir invisible."},
+      {"id": 1605, "bloc": 16, "tag": "Cap. 16 · Perseo y la cabeza de Medusa", "pregunta": "¿Cómo consiguió Perseo saber dónde estaba la guarida de las gorgonas?", "opcions": ["Quitando el ojo y diente que compartían las tres Grayas", "Siguiendo el vuelo de un águila enviada por Zeus", "Consultando al centauro Quirón en el monte Pelión", "Resolviendo el acertijo de la Esfinge junto al camino"], "correcta": 0, "truc": "Las Grayas se pasaban un solo ojo entre las tres; Perseo lo atrapó al vuelo y se lo devolvió cuando le revelaron la ruta."},
+      {"id": 1606, "bloc": 16, "tag": "Cap. 16 · Perseo y la cabeza de Medusa", "pregunta": "¿Cómo logró Perseo cortar la cabeza de Medusa sin quedar petrificado?", "opcions": ["Mirando su reflejo en el escudo pulido como un espejo", "Vendarse los ojos y guiarse por el silbido de las serpientes", "Atacando desde el aire mientras Medusa estaba dormida", "Cubriendo el rostro del monstruo con su capa de invisibilidad"], "correcta": 0, "truc": "Al verla solo reflejada en el bronce pulido, la mirada de Medusa no podía convertirlo en piedra."},
+      {"id": 1607, "bloc": 16, "tag": "Cap. 16 · Perseo y la cabeza de Medusa", "pregunta": "¿Qué seres nacieron de la sangre de Medusa al ser decapitada?", "opcions": ["El caballo alado Pegaso y el gigante Crisaor", "El perro Cerbero y la terrible hidra de Lerna", "Dos serpientes doradas que protegieron a Perseo", "Una bandada de aves con plumas de bronce afilado"], "correcta": 0, "truc": "De su cuello brotó el famoso caballo blanco con alas Pegaso."},
+      {"id": 1608, "bloc": 16, "tag": "Cap. 16 · Perseo y la cabeza de Medusa", "pregunta": "¿Cómo pudo escapar Perseo cuando las otras dos gorgonas despertaron?", "opcions": ["Con el casco de invisibilidad y las sandalias aladas", "Escondiéndose en una cueva marina guiado por delfines", "Lanzando el escudo brillante para cegarlas con el sol", "Subiendo a lomos de Pegaso hasta las nubes del Olimpo"], "correcta": 0, "truc": "Las hermanas de Medusa oían el batir de sus alas pero no podían verlo."},
+      {"id": 1609, "bloc": 16, "tag": "Cap. 16 · Perseo y la cabeza de Medusa", "pregunta": "¿A quién salvó Perseo durante su viaje de regreso en las costas de Etiopía?", "opcions": ["A la princesa Andrómeda, encadenada ante un monstruo", "A la princesa Ariadna, abandonada en una isla desierta", "A la princesa Europa, perdida lejos de su hogar", "A la ninfa Dafne, perseguida cerca de la orilla del mar"], "correcta": 0, "truc": "Perseo venció al monstruo marino y se casó con Andrómeda."},
+      {"id": 1610, "bloc": 16, "tag": "Cap. 16 · Perseo y la cabeza de Medusa", "pregunta": "¿Qué ocurrió cuando Perseo mostró la cabeza de Medusa al rey Polidectes?", "opcions": ["Polidectes y sus secuaces quedaron convertidos en piedra", "El rey huyó aterrado abandonando el trono para siempre", "La cabeza perdió su poder tras cumplir la misión", "El palacio entero se derrumbó bajo un rayo de Atenea"], "correcta": 0, "truc": "Incluso cortada, la cabeza de Medusa conservaba su poder petrificador; después Perseo se la entregó a Atenea para su escudo."},
+      // ==================== CAPÍTULO 17 ====================
+      {"id": 1701, "bloc": 17, "tag": "Cap. 17 · Orfeo en el infierno", "pregunta": "¿Qué extraordinario don poseía Orfeo que hechizaba a hombres y animales?", "opcions": ["Su canto y su música tocando la lira", "Su habilidad para hablar el lenguaje de las aves", "Su poder para curar heridas con plantas mágicas", "Su capacidad para tejer redes invisibles con hilo"], "correcta": 0, "truc": "Cuando Orfeo tocaba su lira, las fieras se amansaban y los ríos detenían su curso para escucharlo."},
+      {"id": 1702, "bloc": 17, "tag": "Cap. 17 · Orfeo en el infierno", "pregunta": "¿Cómo murió Eurídice, la amada esposa de Orfeo?", "opcions": ["Por la mordedura de una serpiente en el campo", "Al caer desde un acantilado mientras huía de un sátiro", "Durante una tormenta en el mar al regresar a Tracia", "Por una fiebre repentina el mismo día de su boda"], "correcta": 0, "truc": "Poco después de su boda, Eurídice pisó una víbora oculta en la hierba y su alma bajó al inframundo."},
+      {"id": 1703, "bloc": 17, "tag": "Cap. 17 · Orfeo en el infierno", "pregunta": "¿Qué decisión desesperada tomó Orfeo al no soportar vivir sin Eurídice?", "opcions": ["Bajar vivo al inframundo para pedir que se la devolvieran", "Subir al monte Olimpo para suplicar ayuda a Zeus", "Buscar al médico Asclepio para que la resucitara", "Ayunar junto a su tumba hasta reunirse con ella"], "correcta": 0, "truc": "Con su lira en la mano, atravesó las oscuras cavernas que conducían al mundo de los muertos."},
+      {"id": 1704, "bloc": 17, "tag": "Cap. 17 · Orfeo en el infierno", "pregunta": "¿Cómo logró Orfeo cruzar la laguna Estigia y pasar junto al perro Cerbero?", "opcions": ["Amansándolos y durmiéndolos con la melodía de su lira", "Ofreciendo al barquero Caronte una rama de laurel dorado", "Usando el casco de invisibilidad que le prestó Hermes", "Esperando a que los guardianes cambiaran de turno"], "correcta": 0, "truc": "El barquero Caronte lo cruzó gratis y el fiero Cerbero se tumbó mansamente a escuchar su música."},
+      {"id": 1705, "bloc": 17, "tag": "Cap. 17 · Orfeo en el infierno", "pregunta": "¿Qué efecto produjo el canto de Orfeo ante los tronos de Hades y Perséfone?", "opcions": ["Los reyes del inframundo y las sombras lloraron emocionados", "Hades quedó profundamente dormido sobre su trono negro", "Las puertas del inframundo se abrieron solas hacia el sol", "Perséfone le entregó una lira de oro para que tocara más"], "correcta": 0, "truc": "Perséfone intercedió por él y Hades accedió a devolverle a Eurídice."},
+      {"id": 1706, "bloc": 17, "tag": "Cap. 17 · Orfeo en el infierno", "pregunta": "¿Qué única condición impuso Hades para que Eurídice regresara a la vida?", "opcions": ["No mirar atrás hasta salir ambos a la luz del sol", "No tocar su lira hasta haber cruzado la laguna Estigia", "No soltar la mano de Eurídice durante toda la subida", "No pronunciar ninguna palabra hasta llegar a su hogar"], "correcta": 0, "truc": "Eurídice caminaría detrás de sus pasos en silencio durante toda la subida."},
+      {"id": 1707, "bloc": 17, "tag": "Cap. 17 · Orfeo en el infierno", "pregunta": "¿Por qué miró atrás Orfeo cuando ya faltaban pocos pasos para salir?", "opcions": ["Porque no oía sus pisadas y temió haber sido engañado", "Porque escuchó el ladrido del perro Cerbero detrás", "Porque creyó ver la sombra de Hades cerrando el paso", "Porque la luz del sol lo deslumbró y perdió el rumbo"], "correcta": 0, "truc": "La impaciencia y el miedo pudieron más que la promesa hecha a Hades."},
+      {"id": 1708, "bloc": 17, "tag": "Cap. 17 · Orfeo en el infierno", "pregunta": "¿Qué ocurrió en el instante en que Orfeo miró a Eurídice?", "opcions": ["Eurídice se desvaneció hacia las sombras para siempre", "Una pared de roca cerró la salida del inframundo", "La lira de Orfeo perdió sus cuerdas y dejó de sonar", "Ambos quedaron atrapados en la orilla de la laguna"], "correcta": 0, "truc": "Como aún estaba dentro del umbral del inframundo, la condición se rompió y Orfeo no pudo volver a bajar."},
+      {"id": 1709, "bloc": 17, "tag": "Cap. 17 · Orfeo en el infierno", "pregunta": "¿Qué hizo Orfeo durante el resto de su vida tras perder a Eurídice?", "opcions": ["Vagó por los bosques cantando canciones tristes por ella", "Regresó a la entrada del inframundo durante siete años", "Entregó su lira al templo de Apolo y guardó silencio", "Se embarcó con los héroes griegos hacia la guerra de Troya"], "correcta": 0, "truc": "Rechazó cualquier otro amor y dedicó su música únicamente a llorar a Eurídice."},
+      {"id": 1710, "bloc": 17, "tag": "Cap. 17 · Orfeo en el infierno", "pregunta": "¿Qué representa la figura de Orfeo en la mitología griega?", "opcions": ["El poder de la música capaz de conmover a la muerte", "La sabiduría de los médicos que desafían el destino", "La astucia de los viajeros que vencen con engaños", "La fuerza de los guerreros que protegen sus ciudades"], "correcta": 0, "truc": "Orfeo es el poeta y músico por excelencia de los mitos griegos."},
+      // ==================== CAPÍTULO 18 ====================
+      {"id": 1801, "bloc": 18, "tag": "Cap. 18 · Ulises y el caballo de Troya", "pregunta": "¿Por qué motivo había estallado la larga guerra entre griegos y troyanos?", "opcions": ["Por el rapto de Helena de Esparta por el príncipe Paris", "Por el robo de los tesoros del templo de Apolo en Troya", "Por la negativa de Troya a pagar tributo al rey Minos", "Por la disputa sobre quién gobernaría las islas del Egeo"], "correcta": 0, "truc": "Los reyes griegos reunieron una gran flota para sitiar Troya y rescatar a Helena."},
+      {"id": 1802, "bloc": 18, "tag": "Cap. 18 · Ulises y el caballo de Troya", "pregunta": "¿Cuántos años llevaba el ejército griego intentando tomar las murallas de Troya?", "opcions": ["Diez años de asedio sin éxito", "Siete años de batallas continuas", "Doce años frente a sus puertas", "Nueve años esperando refuerzos"], "correcta": 0, "truc": "Las murallas de Troya eran tan sólidas que tras diez años de batallas la ciudad seguía invicta."},
+      {"id": 1803, "bloc": 18, "tag": "Cap. 18 · Ulises y el caballo de Troya", "pregunta": "¿Qué héroe griego ideó la estratagema del caballo de madera?", "opcions": ["Ulises (Odiseo), rey de Ítaca", "Aquiles, el guerrero más veloz", "Menelao, el rey de Esparta", "Teseo, el príncipe de Atenas"], "correcta": 0, "truc": "Cuando la fuerza no bastaba, Ulises propuso vencer mediante el engaño."},
+      {"id": 1804, "bloc": 18, "tag": "Cap. 18 · Ulises y el caballo de Troya", "pregunta": "¿Qué construyeron los griegos con madera de los bosques cercanos a Troya?", "opcions": ["Un gigantesco caballo hueco con guerreros dentro", "Una torre móvil con arietes para derribar la puerta", "Una flota falsa para simular que abandonaban la costa", "Un puente elevado para cruzar sobre las murallas"], "correcta": 0, "truc": "En su interior cabían escondidos los mejores guerreros griegos armados."},
+      {"id": 1805, "bloc": 18, "tag": "Cap. 18 · Ulises y el caballo de Troya", "pregunta": "¿Qué hizo el resto del ejército griego para hacer creer que se habían rendido?", "opcions": ["Quemaron el campamento y fingieron zarpar hacia Grecia", "Dejaron sus escudos y lanzas apilados frente a la muralla", "Enviaron mensajeros pidiendo una tregua de cien días", "Se retiraron a las montañas cercanas sin hacer ruido"], "correcta": 0, "truc": "Al amanecer, los troyanos vieron la playa desierta y solo el enorme caballo de madera."},
+      {"id": 1806, "bloc": 18, "tag": "Cap. 18 · Ulises y el caballo de Troya", "pregunta": "¿Qué mentira contó el espía Sinón para convencer a los troyanos de meter el caballo?", "opcions": ["Que era una ofrenda a Atenea que haría invencible a Troya", "Que dentro guardaba oro como pago por los daños de guerra", "Que Zeus castigaría a quien destruyera la figura sagrada", "Que servía para asegurar vientos favorables en el mar"], "correcta": 0, "truc": "Los griegos lo habían hecho tan grande precisamente para que los troyanos tuvieran que derribar parte de su muralla para meterlo."},
+      {"id": 1807, "bloc": 18, "tag": "Cap. 18 · Ulises y el caballo de Troya", "pregunta": "¿Qué advirtió el sacerdote Laocoonte a los troyanos antes de que metieran el caballo?", "opcions": ["Que no se fiaran de ningún regalo hecho por los griegos", "Que examinaran primero el interior antes de cruzar la puerta", "Que lo quemaran en la playa en honor al dios Poseidón", "Que esperaran siete días antes de celebrar la victoria"], "correcta": 0, "truc": "Los troyanos no le hicieron caso, derribaron un tramo de muralla y llevaron el caballo hasta el centro de la ciudad."},
+      {"id": 1808, "bloc": 18, "tag": "Cap. 18 · Ulises y el caballo de Troya", "pregunta": "¿Qué hicieron los troyanos aquella noche creyendo que la guerra había terminado?", "opcions": ["Celebraron un gran banquete hasta quedarse dormidos", "Reforzaron el tramo de muralla que habían derribado", "Llevaron el caballo al templo principal de la ciudad", "Montaron guardia alrededor de la plaza toda la noche"], "correcta": 0, "truc": "Con toda la ciudad dormida y sin vigilancia, llegó el momento esperado por Ulises."},
+      {"id": 1809, "bloc": 18, "tag": "Cap. 18 · Ulises y el caballo de Troya", "pregunta": "¿Cómo se consumó la caída de Troya durante la madrugada?", "opcions": ["Salieron del caballo, abrieron las puertas y avisaron a la flota", "Prendieron fuego a los templos mientras la ciudad dormía", "Capturaron al rey Príamo antes de que sonaran las alarmas", "Derribaron las torres de vigilancia desde el interior"], "correcta": 0, "truc": "El ejército griego entró por las puertas abiertas sin encontrar resistencia y conquistó Troya."},
+      {"id": 1810, "bloc": 18, "tag": "Cap. 18 · Ulises y el caballo de Troya", "pregunta": "¿Qué significa hoy la expresión «ser un caballo de Troya»?", "opcions": ["Un peligro oculto dentro de algo que parece un regalo", "Una victoria lograda tras muchos años de esfuerzo", "Un plan improvisado en el último momento del combate", "Una promesa falsa hecha para ganar tiempo en una tregua"], "correcta": 0, "truc": "Es una de las metáforas más famosas de la historia universal (incluso da nombre a los virus informáticos «troyanos»)."},
+    ];
+
+    /* ==========================================================================
+       3. ESTADO DE LA APLICACIÓN Y PERSISTENCIA
+       ========================================================================== */
+    const STORAGE_KEY = "missio_mitos_griegos_18caps_v1";
+
+    let state = {
+      masteredIds: [],
+      completedCaps: [],
+      points: 0,
+      bestExamScore: 0,
+      bestExamTotal: 50
+    };
+
+    let nav = {
+      view: "home", // "home" | "cap" | "exam"
+      activeCapId: 1,
+      activeTab: "quiz", // "quiz" | "study"
+      homeFilter: "all", // "all" | "pending" | "done"
+      quiz: null,
+      examConfigCount: 50
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = {
+            masteredIds: Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [],
+            completedCaps: Array.isArray(parsed.completedCaps) ? parsed.completedCaps : [],
+            points: typeof parsed.points === "number" ? parsed.points : 0,
+            bestExamScore: typeof parsed.bestExamScore === "number" ? parsed.bestExamScore : 0,
+            bestExamTotal: typeof parsed.bestExamTotal === "number" ? parsed.bestExamTotal : 50
+          };
+        }
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+      updateHeaderStats();
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function launchConfetti() {
+      const colors = ["#F59E0B", "#E11D48", "#10B981", "#4F46E5", "#0284C7"];
+      for (let i = 0; i < 45; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration = (Math.random() * 1.5 + 1.5) + "s";
+        piece.style.borderRadius = Math.random() > 0.5 ? "50%" : "2px";
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 3200);
+      }
+    }
+
+    function prepareQuestions(pool, count) {
+      let selected = shuffleArray(pool);
+      while (selected.length < count) {
+        selected = [...selected, ...shuffleArray(pool)];
+      }
+      selected = selected.slice(0, count);
+
+      return selected.map(q => {
+        const correctText = q.opcions[q.correcta];
+        const shuffledOptions = shuffleArray(q.opcions);
+        return {
+          ...q,
+          shuffledOptions,
+          correctText
+        };
+      });
+    }
+
+    function createQuizSession(questions, options = {}) {
+      return {
+        questions,
+        currentIndex: 0,
+        score: 0,
+        streak: 0,
+        resultsByBloc: {},
+        mistakes: [],
+        answered: false,
+        selectedOption: null,
+        isCorrect: false,
+        finished: false,
+        isFinalExam: !!options.isFinalExam,
+        isMistakeReview: !!options.isMistakeReview
+      };
+    }
+
+    function updateHeaderStats() {
+      document.getElementById("points-display").textContent = state.points;
+      const btnIndex = document.getElementById("btn-index");
+      const btnBack = document.getElementById("btn-back");
+      const titleEl = document.getElementById("header-title");
+      const subEl = document.getElementById("header-subtitle");
+
+      if (nav.view === "home") {
+        btnIndex.classList.remove("hidden");
+        btnBack.classList.add("hidden");
+        titleEl.textContent = "Mitos griegos";
+        subEl.textContent = "18 capítulos · 10 preguntas por capítulo";
+      } else if (nav.view === "cap") {
+        btnIndex.classList.add("hidden");
+        btnBack.classList.remove("hidden");
+        const cap = CAPITULOS_INFO.find(c => c.id === nav.activeCapId);
+        titleEl.textContent = `Cap. ${cap.id}: ${cap.nom}`;
+        subEl.textContent = `Pág. ${cap.pagina} · 10 preguntas tipo test`;
+      } else if (nav.view === "exam") {
+        btnIndex.classList.add("hidden");
+        btnBack.classList.remove("hidden");
+        titleEl.textContent = "Test Global del Libro";
+        subEl.textContent = "Los 18 capítulos mezclados";
+      }
+    }
+
+    function render() {
+      updateHeaderStats();
+      const root = document.getElementById("app-root");
+
+      if (nav.view === "home") {
+        renderHome(root);
+      } else if (nav.view === "cap") {
+        renderChapter(root);
+      } else if (nav.view === "exam") {
+        renderExam(root);
+      }
+    }
+
+    /* --------------------------------------------------------------------------
+       VISTA 1: PANTALLA PRINCIPAL CON LOS 18 CAPÍTULOS
+       -------------------------------------------------------------------------- */
+    function renderHome(root) {
+      const doneCount = state.completedCaps.length;
+      const totalCaps = CAPITULOS_INFO.length;
+      const pct = Math.round((doneCount / totalCaps) * 100);
+
+      const medalsHtml = CAPITULOS_INFO.map(c => {
+        const earned = state.completedCaps.includes(c.id);
+        return `
+          <div class="medal-badge ${earned ? "earned" : ""}" title="Cap. ${c.id}: ${c.nom}">
+            <span class="medal-icon">${c.icona}</span>
+            <div>${c.id}</div>
+          </div>
+        `;
+      }).join("");
+
+      const filteredCaps = CAPITULOS_INFO.filter(c => {
+        const isDone = state.completedCaps.includes(c.id);
+        if (nav.homeFilter === "pending") return !isDone;
+        if (nav.homeFilter === "done") return isDone;
+        return true;
+      });
+
+      const capsHtml = filteredCaps.map(c => {
+        const isCompleted = state.completedCaps.includes(c.id);
+        let pillStyle = `background: ${c.colorBg}; color: ${c.colorText};`;
+        let pillLabel = "Test (10) →";
+
+        if (isCompleted) {
+          pillStyle = `background: var(--success-light); color: var(--success-dark);`;
+          pillLabel = "Superado ✓";
+        }
+
+        return `
+          <div class="bloc-card ${isCompleted ? "completed" : ""}" onclick="openChapter(${c.id})">
+            <div class="bloc-icon-box" style="background: ${c.colorBg};">
+              ${c.icona}
+            </div>
+            <div class="bloc-info">
+              <div class="bloc-day" style="color: ${c.colorText};">Capítulo ${c.id} · Pág. ${c.pagina}</div>
+              <div class="bloc-name">${c.nom}</div>
+              <div class="bloc-meta">10 preguntas tipo test + resumen del relato</div>
+            </div>
+            <div class="bloc-status-pill" style="${pillStyle}">
+              ${pillLabel}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      root.innerHTML = `
+        <div class="progress-hero">
+          <div class="progress-header">
+            <span class="progress-title">Capítulos superados</span>
+            <span class="progress-count">${doneCount} / ${totalCaps}</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" style="width: ${pct}%;"></div>
+          </div>
+          <div class="medals-grid">
+            ${medalsHtml}
+          </div>
+        </div>
+
+        <div class="final-exam-card" onclick="openExam()">
+          <div>
+            <div class="final-exam-title">🏆 Test Global del Libro (180 preguntas en banco)</div>
+            <div class="final-exam-desc">
+              Mezcla preguntas de los 18 capítulos (elige 20, 36, 50 o las 180), con nota sobre 10 y repaso de fallos.
+              ${state.bestExamScore > 0 ? `<br><strong>Mejor resultado: ${state.bestExamScore} / ${state.bestExamTotal} ⭐</strong>` : ""}
+            </div>
+          </div>
+          <div class="final-exam-btn">Hacer Test</div>
+        </div>
+
+        <div class="filter-pills">
+          <button class="filter-pill ${nav.homeFilter === "all" ? "active" : ""}" onclick="setHomeFilter('all')">
+            Todos (${totalCaps})
+          </button>
+          <button class="filter-pill ${nav.homeFilter === "pending" ? "active" : ""}" onclick="setHomeFilter('pending')">
+            Pendientes (${totalCaps - doneCount})
+          </button>
+          <button class="filter-pill ${nav.homeFilter === "done" ? "active" : ""}" onclick="setHomeFilter('done')">
+            Superados (${doneCount})
+          </button>
+        </div>
+
+        <div class="section-label">Índice del libro · 10 preguntas por capítulo</div>
+        <div class="blocs-grid">
+          ${capsHtml.length > 0 ? capsHtml : `<div style="text-align:center; color:var(--text-muted); padding:20px; font-weight:700;">No hay capítulos en este filtro.</div>`}
+        </div>
+
+        <div class="reset-zone">
+          <button class="btn-reset" onclick="openResetModal()">Reiniciar el progreso de Mitos griegos</button>
+        </div>
+      `;
+    }
+
+    /* --------------------------------------------------------------------------
+       VISTA 2: DENTRO DE UN CAPÍTULO (TEST DE 10 PREGUNTAS + RESUMEN DEL RELATO)
+       -------------------------------------------------------------------------- */
+    function renderChapter(root) {
+      const cap = CAPITULOS_INFO.find(c => c.id === nav.activeCapId);
+      const capQuestions = PREGUNTES_BANC.filter(q => q.bloc === cap.id);
+
+      let contentHtml = "";
+
+      if (nav.activeTab === "quiz") {
+        contentHtml = renderQuizEngine(capQuestions, false);
+      } else {
+        const isMastered = state.masteredIds.includes(cap.id);
+        contentHtml = `
+          <div class="concept-card ${isMastered ? "mastered" : ""}">
+            <div class="concept-top">
+              <div>
+                <div class="concept-label">Capítulo ${cap.id} · Página ${cap.pagina}</div>
+                <div class="concept-title">${cap.nom}</div>
+              </div>
+              <span style="font-size: 1.5rem;">${cap.icona}</span>
+            </div>
+
+            <div class="formula-box">
+              📌 <strong>Argumento:</strong> ${cap.resumen}
+            </div>
+
+            <div class="trick-box">
+              <span class="trick-icon">💡</span>
+              <div><strong>Desenlace y detalles clave:</strong> ${cap.clave}</div>
+            </div>
+
+            <button class="btn-master ${isMastered ? "active" : ""}" onclick="toggleMastered(${cap.id})">
+              ${isMastered ? "✓ ¡Capítulo repasado!" : "Marcar resumen como repasado"}
+            </button>
+          </div>
+
+          <div class="study-footer-cta">
+            <button class="btn-indigo" onclick="switchCapTab('quiz')">
+              🎯 Hacer las 10 preguntas de este capítulo
+            </button>
+          </div>
+        `;
+      }
+
+      root.innerHTML = `
+        <div class="tabs-bar">
+          <button class="tab-btn ${nav.activeTab === "quiz" ? "active" : ""}" onclick="switchCapTab('quiz')">
+            🎯 Test (10 preguntas)
+          </button>
+          <button class="tab-btn ${nav.activeTab === "study" ? "active" : ""}" onclick="switchCapTab('study')">
+            📖 Resumen del capítulo
+          </button>
+        </div>
+        ${contentHtml}
+      `;
+    }
+
+    /* --------------------------------------------------------------------------
+       VISTA 3: EXAMEN GLOBAL
+       -------------------------------------------------------------------------- */
+    function renderExam(root) {
+      if (!nav.quiz) {
+        root.innerHTML = `
+          <div class="exam-setup-box">
+            <div style="font-size: 3.5rem; margin-bottom: 10px;">🏛️</div>
+            <h2 style="font-size: 1.45rem; font-weight: 900; margin-bottom: 8px;">Test Global: Mitos griegos</h2>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">
+              Preguntas aleatorias de los <strong>18 capítulos</strong> del índice (desde Urano, Crono y Zeus hasta Ulises y el caballo de Troya).
+            </p>
+
+            <div class="exam-options-row">
+              <div class="choice-pill ${nav.examConfigCount === 20 ? "selected" : ""}" onclick="setExamCount(20)">
+                ⚡ 20 Pregs
+              </div>
+              <div class="choice-pill ${nav.examConfigCount === 36 ? "selected" : ""}" onclick="setExamCount(36)">
+                🔥 36 Pregs
+              </div>
+              <div class="choice-pill ${nav.examConfigCount === 50 ? "selected" : ""}" onclick="setExamCount(50)">
+                🏆 50 Pregs
+              </div>
+              <div class="choice-pill ${nav.examConfigCount === 180 ? "selected" : ""}" onclick="setExamCount(180)">
+                👑 180 (Todas)
+              </div>
+            </div>
+
+            <button class="btn-indigo" onclick="startFinalExam()">¡Empezar Test de ${nav.examConfigCount} Preguntas!</button>
+          </div>
+        `;
+        return;
+      }
+
+      root.innerHTML = renderQuizEngine(PREGUNTES_BANC, true);
+    }
+
+    /* --------------------------------------------------------------------------
+       MOTOR DE TEST, SOLUCIONES Y REPASO DE FALLOS
+       -------------------------------------------------------------------------- */
+    function renderQuizEngine(poolQuestions, isFinalExam) {
+      if (!nav.quiz) {
+        const count = isFinalExam ? nav.examConfigCount : poolQuestions.length;
+        nav.quiz = createQuizSession(
+          prepareQuestions(poolQuestions, count),
+          { isFinalExam }
+        );
+      }
+
+      const qState = nav.quiz;
+
+      if (qState.finished) {
+        const total = qState.questions.length;
+        const notaSobre10 = ((qState.score / total) * 10).toFixed(1);
+        const passed = qState.score >= Math.ceil(total * 0.7);
+        const cap = !isFinalExam ? CAPITULOS_INFO.find(c => c.id === nav.activeCapId) : null;
+        const nextCap = !isFinalExam ? CAPITULOS_INFO.find(c => c.id === nav.activeCapId + 1) : null;
+
+        let breakdownHtml = "";
+        if (isFinalExam) {
+          const rows = CAPITULOS_INFO.map(c => {
+            const stat = qState.resultsByBloc[c.id] || { ok: 0, total: 0 };
+            if (stat.total === 0) return "";
+            const color = stat.ok === stat.total ? "var(--success-dark)" : (stat.ok / stat.total >= 0.6 ? "var(--text-main)" : "var(--danger)");
+            return `
+              <div class="breakdown-row">
+                <span>${c.icona} Cap. ${c.id}: ${c.nom}</span>
+                <span style="color: ${color}; white-space: nowrap;">${stat.ok} / ${stat.total}</span>
+              </div>
+            `;
+          }).join("");
+
+          breakdownHtml = `
+            <div class="breakdown-box">
+              <div class="breakdown-title">Resultados por capítulo</div>
+              ${rows}
+            </div>
+          `;
+        }
+
+        let mistakesHtml = "";
+        let reviewMistakesBtnHtml = "";
+
+        if (qState.mistakes.length > 0) {
+          const mistakeCards = qState.mistakes.map((m, idx) => `
+            <div class="mistake-card">
+              <div class="mistake-q">${idx + 1}. ${m.pregunta}</div>
+              <div class="mistake-line yours">❌ Tu respuesta: ${m.selectedOption}</div>
+              <div class="mistake-line right">✅ Respuesta correcta: ${m.correctText}</div>
+              <div class="mistake-trick">💡 <strong>Recuerda:</strong> ${m.truc}</div>
+            </div>
+          `).join("");
+
+          mistakesHtml = `
+            <div class="mistakes-box">
+              <div class="mistakes-header">📝 Preguntas falladas (${qState.mistakes.length})</div>
+              ${mistakeCards}
+            </div>
+          `;
+
+          reviewMistakesBtnHtml = `
+            <button class="btn-amber" onclick="reviewMistakesQuiz()">
+              📝 Repasar solo las ${qState.mistakes.length} falladas
+            </button>
+          `;
+        } else {
+          mistakesHtml = `
+            <div class="perfect-banner">
+              🌟 ¡Pleno de aciertos! No has fallado ninguna pregunta.
+            </div>
+          `;
+        }
+
+        const nextCapBtnHtml = (!isFinalExam && nextCap) ? `
+          <button class="btn-primary" style="margin-top:10px;" onclick="openChapter(${nextCap.id})">
+            Siguiente capítulo: Cap. ${nextCap.id} (${nextCap.nom}) →
+          </button>
+        ` : "";
+
+        return `
+          <div class="result-card">
+            <span class="result-emoji">${passed ? "🎉" : "💪"}</span>
+            <h2 class="result-title">
+              ${qState.isMistakeReview
+                ? (qState.mistakes.length === 0 ? "¡Fallos superados!" : "Repaso de fallos terminado")
+                : (passed
+                    ? (isFinalExam ? "¡Test Global Superado!" : `¡Capítulo ${cap.id} Superado!`)
+                    : "Repasa el resumen y vuelve a intentarlo")}
+            </h2>
+            <div class="result-score">${qState.score} / ${total}</div>
+            <div class="result-grade">Nota equivalente: ${notaSobre10} / 10</div>
+            <p class="result-desc">
+              ${passed
+                ? "¡Muy bien! Dominas perfectamente este contenido."
+                : "Necesitas al menos un 7 sobre 10 para dar el capítulo por superado."}
+            </p>
+            ${breakdownHtml}
+            ${mistakesHtml}
+            ${reviewMistakesBtnHtml}
+            ${nextCapBtnHtml}
+            <button class="btn-indigo" style="margin-top:10px;" onclick="restartCurrentQuiz()">🔄 Repetir este test</button>
+            <button class="btn-secondary" onclick="goHome()">🏠 Volver a los 18 capítulos</button>
+          </div>
+        `;
+      }
+
+      const currentQ = qState.questions[qState.currentIndex];
+      const total = qState.questions.length;
+      const progressPct = (qState.currentIndex / total) * 100;
+
+      const optionsHtml = currentQ.shuffledOptions.map(opt => {
+        let extraClass = "";
+        let badgeIcon = "";
+
+        if (qState.answered) {
+          if (opt === currentQ.correctText) {
+            extraClass = "correct";
+            badgeIcon = "✅";
+          } else if (opt === qState.selectedOption) {
+            extraClass = "wrong";
+            badgeIcon = "❌";
+          }
+        }
+
+        const safeOpt = opt.replace(/\\/g, "\\\\").replace(/'/g, "\\'");
+        return `
+          <button
+            class="option-btn ${extraClass}"
+            ${qState.answered ? "disabled" : ""}
+            onclick="submitAnswer('${safeOpt}')"
+          >
+            <span>${opt}</span>
+            <span>${badgeIcon}</span>
+          </button>
+        `;
+      }).join("");
+
+      const feedbackHtml = qState.answered ? `
+        <div class="feedback-panel ${qState.isCorrect ? "is-correct" : "is-wrong"}">
+          <div class="feedback-title">
+            ${qState.isCorrect
+              ? "🌟 ¡Correcto! +10 puntos"
+              : `❌ Incorrecto. Respuesta correcta: ${currentQ.correctText}`}
+          </div>
+          <div class="feedback-trick">
+            💡 <strong>Explicación:</strong> ${currentQ.truc}
+          </div>
+        </div>
+        <button class="btn-primary" onclick="nextQuestion()">
+          ${qState.currentIndex + 1 < total ? "Siguiente pregunta →" : "Ver puntuación final 🏆"}
+        </button>
+      ` : "";
+
+      return `
+        <div class="quiz-container">
+          <div class="quiz-top-bar">
+            <span>${qState.isMistakeReview ? "Repaso fallos · " : ""}Pregunta ${qState.currentIndex + 1} de ${total}</span>
+            ${qState.streak >= 2 ? `<span class="streak-badge">🔥 Racha: ${qState.streak}</span>` : `<span>Aciertos: ${qState.score}</span>`}
+          </div>
+
+          <div class="quiz-progress-track">
+            <div class="quiz-progress-fill" style="width: ${progressPct}%;"></div>
+          </div>
+
+          <div class="question-type-tag">${currentQ.tag}</div>
+
+          <div class="question-text">${currentQ.pregunta}</div>
+
+          <div class="options-grid">
+            ${optionsHtml}
+          </div>
+
+          ${feedbackHtml}
+        </div>
+      `;
+    }
+
+    /* ==========================================================================
+       4. ACCIONES Y EVENTOS
+       ========================================================================== */
+    function goHome() {
+      nav.view = "home";
+      nav.quiz = null;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setHomeFilter(filter) {
+      nav.homeFilter = filter;
+      render();
+    }
+
+    function openChapter(capId) {
+      nav.view = "cap";
+      nav.activeCapId = capId;
+      nav.activeTab = "quiz";
+      const capQuestions = PREGUNTES_BANC.filter(q => q.bloc === capId);
+      nav.quiz = createQuizSession(
+        prepareQuestions(capQuestions, capQuestions.length),
+        { isFinalExam: false }
+      );
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function switchCapTab(tab) {
+      nav.activeTab = tab;
+      if (tab === "quiz") {
+        const capQuestions = PREGUNTES_BANC.filter(q => q.bloc === nav.activeCapId);
+        nav.quiz = createQuizSession(
+          prepareQuestions(capQuestions, capQuestions.length),
+          { isFinalExam: false }
+        );
+      } else {
+        nav.quiz = null;
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function toggleMastered(capId) {
+      const idx = state.masteredIds.indexOf(capId);
+      if (idx === -1) {
+        state.masteredIds.push(capId);
+        state.points += 5;
+      } else {
+        state.masteredIds.splice(idx, 1);
+      }
+      saveState();
+      render();
+    }
+
+    function openExam() {
+      nav.view = "exam";
+      nav.quiz = null;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setExamCount(count) {
+      nav.examConfigCount = count;
+      render();
+    }
+
+    function startFinalExam() {
+      nav.quiz = createQuizSession(
+        prepareQuestions(PREGUNTES_BANC, nav.examConfigCount),
+        { isFinalExam: true }
+      );
+      render();
+    }
+
+    function reviewMistakesQuiz() {
+      if (!nav.quiz || !Array.isArray(nav.quiz.mistakes) || nav.quiz.mistakes.length === 0) return;
+
+      const sourcePool = nav.quiz.mistakes.map(m => ({
+        id: m.id,
+        bloc: m.bloc,
+        tag: m.tag,
+        pregunta: m.pregunta,
+        opcions: m.opcions,
+        correcta: m.correcta,
+        truc: m.truc
+      }));
+
+      nav.quiz = createQuizSession(
+        prepareQuestions(sourcePool, sourcePool.length),
+        { isFinalExam: nav.quiz.isFinalExam, isMistakeReview: true }
+      );
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function submitAnswer(chosenOption) {
+      if (!nav.quiz || nav.quiz.answered) return;
+
+      const currentQ = nav.quiz.questions[nav.quiz.currentIndex];
+      const isCorrect = chosenOption === currentQ.correctText;
+
+      nav.quiz.answered = true;
+      nav.quiz.selectedOption = chosenOption;
+      nav.quiz.isCorrect = isCorrect;
+
+      if (!nav.quiz.resultsByBloc[currentQ.bloc]) {
+        nav.quiz.resultsByBloc[currentQ.bloc] = { ok: 0, total: 0 };
+      }
+      nav.quiz.resultsByBloc[currentQ.bloc].total += 1;
+
+      if (isCorrect) {
+        nav.quiz.score += 1;
+        nav.quiz.streak += 1;
+        nav.quiz.resultsByBloc[currentQ.bloc].ok += 1;
+        state.points += 10;
+      } else {
+        nav.quiz.streak = 0;
+        nav.quiz.mistakes.push({
+          ...currentQ,
+          selectedOption: chosenOption
+        });
+      }
+
+      saveState();
+      render();
+    }
+
+    function nextQuestion() {
+      if (!nav.quiz) return;
+
+      if (nav.quiz.currentIndex + 1 < nav.quiz.questions.length) {
+        nav.quiz.currentIndex += 1;
+        nav.quiz.answered = false;
+        nav.quiz.selectedOption = null;
+        nav.quiz.isCorrect = false;
+      } else {
+        nav.quiz.finished = true;
+        const total = nav.quiz.questions.length;
+        const passed = nav.quiz.score >= Math.ceil(total * 0.7);
+
+        if (passed) {
+          launchConfetti();
+          if (!nav.quiz.isFinalExam && !nav.quiz.isMistakeReview && !state.completedCaps.includes(nav.activeCapId)) {
+            state.completedCaps.push(nav.activeCapId);
+            state.points += 50;
+          }
+        }
+
+        if (nav.quiz.isFinalExam && !nav.quiz.isMistakeReview && (nav.quiz.score / total) >= (state.bestExamScore / state.bestExamTotal)) {
+          state.bestExamScore = nav.quiz.score;
+          state.bestExamTotal = total;
+        }
+        saveState();
+      }
+
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function restartCurrentQuiz() {
+      if (!nav.quiz) return;
+      if (nav.quiz.isFinalExam) {
+        startFinalExam();
+      } else {
+        switchCapTab("quiz");
+      }
+    }
+
+    function openResetModal() {
+      document.getElementById("reset-modal").classList.remove("hidden");
+    }
+
+    document.getElementById("btn-cancel-reset").addEventListener("click", () => {
+      document.getElementById("reset-modal").classList.add("hidden");
+    });
+
+    document.getElementById("btn-confirm-reset").addEventListener("click", () => {
+      state = {
+        masteredIds: [],
+        completedCaps: [],
+        points: 0,
+        bestExamScore: 0,
+        bestExamTotal: 50
+      };
+      saveState();
+      document.getElementById("reset-modal").classList.add("hidden");
+      goHome();
+    });
+
+    document.getElementById("btn-back").addEventListener("click", goHome);
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      render();
+    });
+  </script>
+</body>
+</html>
